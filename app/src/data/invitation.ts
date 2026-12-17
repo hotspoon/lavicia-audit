@@ -1,19 +1,56 @@
-export const invitation = {
-  names: ['Evelina', 'Kevin'],
-  fullNames: ['Evelina Saraswati', 'Kevin Wijaya Kusuma'],
-  coverDate: '12 | 12 | 26',
-  eventDate: '2027-06-20T09:00:00+07:00',
-  venue: 'Royal Glasshouse',
-  address: 'Jl. Kebon Sirih No.17, Gambir, Menteng, Jakarta Pusat',
-  chapters: [
-    {title:'The First Chapter',image:'Evelina-Kevin-1.jpg',text:'It all began on a crisp evening in late 2020, when a chance encounter at an event brought two strangers together. What started as warm smiles and casual chatter quickly blossomed into late-night calls, deep conversations, and an effortless bond that marked the start of a beautiful journey together.'},
-    {title:'The Growing Flame',image:'Evelina-Kevin-2.jpg',text:'As time moved forward, every quiet moment and shared dream anchored their hearts even deeper. Through life’s changing seasons, they became each other’s safe harbor and constant support, turning everyday memories into an unbreakable foundation of trust and affection.'},
-    {title:'Forever Begins',image:'Evelina-Kevin-2.jpg',text:'On February 15, 2026, their love story reached a meaningful milestone as both families gathered to bless their future. Standing on the threshold of a new beginning, hand in hand, they are ready to step into marriage and write the rest of their lives together.'}
-  ],
-  photos:['Evelina-Kevin-3.jpg','Potret-Pernikahan-di-Arsitektur-Klasik.jpg','Evelina.jpg','Evelina-Kevin-1.jpg','Evelina-Kevin-e1791217407555.jpg','Evelina-Kevin-2.jpg','Evelina-Kevin5-1.jpg','Evelina-Kevin-7.jpg'],
-  schedule:[['9:00 AM','Guests arrive'],['9:30 AM','Akad nikah, the marriage vows'],['10:00 AM','Signing of the marriage certificate'],['10:30 AM','Blessings from both parents'],['11:00 AM','Family portraits'],['11:30 AM','Reception opens, lunch is served'],['12:00 PM','Greetings and photographs'],['1:00 PM','Celebration ends']],
-  audioUrl: null as string | null,
-  videoUrl: null as string | null,
-  gift: null as {bank:string;account:string;holder:string} | null,
+export type Photo = { src: string; alt: string; position?: string };
+export type WeddingEvent = { title: string; start: string; end?: string; venue: string; address: string; mapUrl: string | null };
+export type Invitation = {
+  preview: boolean;
+  names: [string, string];
+  fullNames: [string, string];
+  parents: [string, string];
+  initials: [string, string];
+  timeZone: string;
+  defaultGuest: string;
+  intro: string;
+  closing: string;
+  events: WeddingEvent[];
+  schedule: { time: string; label: string }[];
+  dresscode: string | null;
+  chapters: { title: string; text: string; photo: Photo | null }[];
+  coverPhoto: Photo | null;
+  couplePhotos: [Photo | null, Photo | null];
+  photos: Photo[];
+  audioUrl: string | null;
+  video: { src: string; poster?: string; captions?: string } | null;
+  gift: { bank: string; account: string; holder: string } | null;
+  share: { url: string | null; image: string | null; description: string };
 };
-export const asset = (file:string) => `/assets/images/${encodeURIComponent(file)}`;
+
+export const invitation: Invitation = {
+  preview: true,
+  names: ['Mempelai I', 'Mempelai II'],
+  fullNames: ['Nama lengkap mempelai pertama', 'Nama lengkap mempelai kedua'],
+  parents: ['Nama orang tua mempelai pertama', 'Nama orang tua mempelai kedua'],
+  initials: ['M', 'M'],
+  timeZone: 'Asia/Jakarta',
+  defaultGuest: 'Tamu Undangan',
+  intro: 'Dengan penuh syukur, kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.',
+  closing: 'Kehadiran dan doa restu Anda akan menjadi hadiah yang sangat berarti bagi kami.',
+  events: [
+    { title: 'Akad Nikah', start: '2027-06-20T09:00:00+07:00', end: '2027-06-20T10:30:00+07:00', venue: 'Nama lokasi akad', address: 'Alamat acara akan diisi', mapUrl: null },
+    { title: 'Resepsi', start: '2027-06-20T18:00:00+07:00', end: '2027-06-20T21:00:00+07:00', venue: 'Nama lokasi resepsi', address: 'Alamat acara akan diisi', mapUrl: null },
+  ],
+  schedule: [],
+  dresscode: null,
+  chapters: [
+    { title: 'Awal Pertemuan', text: 'Ceritakan bagaimana kalian pertama bertemu.', photo: null },
+    { title: 'Perjalanan Bersama', text: 'Ceritakan momen penting dalam perjalanan kalian.', photo: null },
+    { title: 'Menuju Pernikahan', text: 'Ceritakan bagaimana kalian memutuskan untuk menikah.', photo: null },
+  ],
+  coverPhoto: null,
+  couplePhotos: [null, null],
+  photos: [],
+  audioUrl: null,
+  video: null,
+  gift: null,
+  share: { url: null, image: null, description: 'Undangan pernikahan. Dengan sukacita, kami mengundang Anda untuk hadir dan memberikan doa restu.' },
+};
+
+export const coupleName = `${invitation.names[0]} & ${invitation.names[1]}`;
