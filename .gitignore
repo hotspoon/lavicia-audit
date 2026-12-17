@@ -1,0 +1,24 @@
+# Dependencies, builds and test output
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Captured reference data stays local (may include guest data and licensed media)
+/index.html
+/reference-audit/
+/audit-output/
+*.har
+*.webm

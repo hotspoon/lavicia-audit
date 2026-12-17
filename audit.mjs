@@ -1,0 +1,22 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve('reference-audit');
+const url='https://lavicia.id/evelina-kevin/?to=Team%20Lavicia';
+const dirs=['html','css','javascript','assets','fonts','audio','screenshots/mobile','screenshots/tablet','screenshots/desktop','animation-recordings'];
+for(const d of dirs) await fs.mkdir(path.join(root,d),{recursive:true});
+const save=(p,v)=>fs.writeFile(path.join(root,p),typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v,null,2));
+const browser=await chromium.launch({headless:false});
+const manifest=[], animations=[], tokens=[], errors=[];
+for(const [name,width,height] of [['mobile',390,844],['tablet',768,1024],['desktop',1440,900]]){
+ const ctx=await browser.newContext({viewport:{width,height},recordHar:{path:path.join(root,name==='mobile'?'network.har':`network-${name}.har`),content:'omit'},recordVideo:{dir:path.join(root,'animation-recordings'),size:{width,height}}});
+ const page=await ctx.newPage(); const pending=[];
+ page.on('response',r=>{pending.push((async()=>{try{const u=new URL(r.url()); const type=r.request().resourceType(); const mime=r.headers()['content-type']||''; const dir=type==='stylesheet'?'css':type==='script'?'javascript':type==='font'?'fonts':mime.startsWith('audio/')?'audio':type==='image'||type==='media'?'assets':null; if(!dir)return; const {createHash}=await import('node:crypto'); const file=dir+'/'+createHash('sha256').update(r.url()).digest('hex').slice(0,12)+'-'+(path.basename(u.pathname)||'resource').replace(/[^a-zA-Z0-9._-]/g,'_'); const body=await r.body(); await save(file,body); manifest.push({viewport:name,url:r.url(),file,mime,bytes:body.length,status:r.status()});}catch(e){errors.push(String(e));}})());});
+ try{await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000}); await page.waitForTimeout(3000);
+ const snapshot=async(label)=>{await save(`html/${name}-${label}.html`,await page.content()); await page.screenshot({path:path.join(root,`screenshots/${name}/${label}.png`)}); const data=await page.evaluate(()=>({scrollY,fonts:[...document.fonts].map(f=>({family:f.family,weight:f.weight,style:f.style,status:f.status})),libraries:{gsap:window.gsap?.version,jquery:window.jQuery?.fn?.jquery,swiper:typeof window.Swiper,elementor:typeof window.elementorFrontend},animations:document.getAnimations().map(a=>({name:a.animationName,target:a.effect?.target?.outerHTML?.slice(0,300),timing:a.effect?.getTiming(),keyframes:a.effect?.getKeyframes?.()})),elements:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {tag:e.tagName,id:e.id,class:e.getAttribute('class'),rect:{x:r.x,y:r.y,width:r.width,height:r.height},style:Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight','color','backgroundColor','backgroundImage','position','zIndex','opacity','transform','animation','transition','padding','margin','clipPath'].map(k=>[k,s[k]]))}})})); animations.push({name,label,scrollY:data.scrollY,animations:data.animations}); tokens.push({name,label,...data,animations:undefined});};
+ await snapshot('opening'); console.log(`\n${name}: buka amplop secara manual, lalu tekan Enter di terminal. Jangan kirim RSVP atau ucapan.`); await new Promise(resolve=>process.stdin.once('data',resolve)); await snapshot('opened');
+ for(let i=0;i<60;i++){const before=await page.evaluate(()=>scrollY); await page.evaluate(()=>scrollBy(0,innerHeight*.75)); await page.waitForTimeout(850); await snapshot(`scroll-${String(i).padStart(2,'0')}`); if(await page.evaluate(()=>scrollY)===before)break;}
+ await page.screenshot({path:path.join(root,`screenshots/${name}/full.png`),fullPage:true});
+ }catch(e){errors.push(`${name}: ${e}`);} await Promise.allSettled(pending); await ctx.close();
+}
+await browser.close(); await save('asset-manifest.json',manifest); await save('animation-map.json',animations); await save('design-tokens.json',tokens); await save('errors.json',errors); await save('technical-audit.md',`# Reference audit\n\nURL: ${url}\n\nCaptured resource records: ${manifest.length}\nSnapshot records: ${tokens.length}\nErrors: ${errors.length}\n\nReview screenshots, recordings, CSS and JavaScript manually. Animation snapshots are not a complete timeline; backend and asset rights are unverified. HAR may contain cookies or personal data; keep private.\n`); process.stdin.pause();
