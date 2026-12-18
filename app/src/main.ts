@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/motion.css';
+import './styles/typography.css';
 import { setupInvitationMotion, setupHeroZoom, setupReadingMotion, animateChapter } from './motion/invitation-motion';
 import { shell } from './components/shell';
 import { sections } from './components/sections';
