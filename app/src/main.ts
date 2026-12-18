@@ -4,11 +4,13 @@ import './styles/typography.css';
 import { setupInvitationMotion, setupHeroZoom, setupReadingMotion, animateChapter } from './motion/invitation-motion';
 import { shell } from './components/shell';
 import { sections } from './components/sections';
-import { asset, invitation } from './data/invitation';
+import { invitation } from './data/invitation';
+import { updateImage, imageSizes, loadDeferredBackgrounds } from './utils/images';
 import { supabase } from './utils/supabase';
 
 const root=document.querySelector<HTMLDivElement>('#app')!;
 root.innerHTML=shell(sections());
+loadDeferredBackgrounds();
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const params=new URLSearchParams(location.search);
 const guest=(params.get('to')||'Our Guest').trim().slice(0,100)||'Our Guest';
@@ -19,15 +21,15 @@ if(invitation.audioUrl){music.src=invitation.audioUrl;musicControl.addEventListe
 setupHeroZoom();
 setupReadingMotion();
 setupInvitationMotion(() => {
-  // Warm the two remaining chapter portraits after the cover gesture.
-  invitation.chapters.slice(1).forEach(chapter => { const image = new Image(); image.src = asset(chapter.image); });
+  // Warm only the immediate hero layers during the cover transition.
+  document.querySelectorAll<HTMLImageElement>('.opened-hero img').forEach(image => { image.loading = 'eager'; });
   if(invitation.audioUrl){musicControl.hidden=false;void music.play().catch(()=>{});}
 });
 let chapter=0;
-function setChapter(index:number){const previousChapter=chapter;chapter=Math.max(0,Math.min(invitation.chapters.length-1,index));const item=invitation.chapters[chapter];el<HTMLImageElement>('story-image').src=asset(item.image);el('story-title').textContent=item.title;el('story-copy').textContent=item.text;document.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach((button,i)=>{button.setAttribute('aria-selected',String(i===chapter));button.tabIndex=i===chapter?0:-1;});el<HTMLButtonElement>('story-prev').disabled=chapter===0;el<HTMLButtonElement>('story-next').disabled=chapter===invitation.chapters.length-1;if(chapter!==previousChapter)animateChapter(chapter>previousChapter?1:-1);}
+function setChapter(index:number){const previousChapter=chapter;chapter=Math.max(0,Math.min(invitation.chapters.length-1,index));const item=invitation.chapters[chapter];if(chapter!==previousChapter)updateImage(el<HTMLImageElement>('story-image'),item.image,imageSizes.story,true);el('story-title').textContent=item.title;el('story-copy').textContent=item.text;document.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach((button,i)=>{button.setAttribute('aria-selected',String(i===chapter));button.tabIndex=i===chapter?0:-1;});el<HTMLButtonElement>('story-prev').disabled=chapter===0;el<HTMLButtonElement>('story-next').disabled=chapter===invitation.chapters.length-1;if(chapter!==previousChapter)animateChapter(chapter>previousChapter?1:-1);}
 el('story-prev').addEventListener('click',()=>setChapter(chapter-1));el('story-next').addEventListener('click',()=>setChapter(chapter+1));document.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach(button=>{button.addEventListener('click',()=>setChapter(Number(button.dataset.chapter)));button.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();setChapter(chapter+(event.key==='ArrowRight'?1:-1));document.querySelector<HTMLButtonElement>(`[data-chapter="${chapter}"]`)?.focus();}});});setChapter(0);
 const dialog=el<HTMLDialogElement>('lightbox'),dialogImage=el<HTMLImageElement>('lightbox-image');const previous=dialog.querySelector<HTMLButtonElement>('.lightbox-prev')!,next=dialog.querySelector<HTMLButtonElement>('.lightbox-next')!;let photoIndex=0,photoList:string[]=[],returnFocus:HTMLElement|null=null;
-function showPhoto(){dialogImage.src=asset(photoList[photoIndex]);el('lightbox-count').textContent=photoList.length>1?`${photoIndex+1} / ${photoList.length}`:'';previous.hidden=next.hidden=photoList.length<2;}
+function showPhoto(){updateImage(dialogImage,photoList[photoIndex],imageSizes.lightbox,true);el('lightbox-count').textContent=photoList.length>1?`${photoIndex+1} / ${photoList.length}`:'';previous.hidden=next.hidden=photoList.length<2;}
 function openPhoto(list:string[],index:number){returnFocus=document.activeElement as HTMLElement;photoList=list;photoIndex=index;showPhoto();dialog.showModal();document.body.classList.add('modal-open');dialog.querySelector<HTMLButtonElement>('.lightbox-close')?.focus();}
 let galleryAnimation: Animation | undefined;
 function changePhoto(delta:number){

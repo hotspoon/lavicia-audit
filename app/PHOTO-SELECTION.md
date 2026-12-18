@@ -2,7 +2,7 @@
 
 30 photos were inspected from the couple's foto-pilihan folder. The following
 18 were selected based on framing, pose, mood and suitability for the slot.
-All originals remain untouched. Public copies are resized and JPEG-compressed.
+All originals remain untouched. The selected JPEG copies remain in `image-sources/jpg/`; Phase 12 generates responsive WebP variants for deployment.
 
 | Slot | Source | Rationale |
 | --- | --- | --- |

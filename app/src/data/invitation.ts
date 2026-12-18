@@ -23,4 +23,3 @@ export const invitation = {
   videoUrl: null as string | null,
   gift: {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'} as {bank:string;account:string;holder:string} | null,
 };
-export const asset = (file:string) => `/assets/images/${file.split('/').map(encodeURIComponent).join('/')}`;
