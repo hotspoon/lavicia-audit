@@ -16,12 +16,12 @@ const escapeAttr = (value: string) => value.replace(/[&"<>]/g, c => ({'&':'&amp;
 export const imageSizes = {
   // These sizes match the invitation's narrow content column.
   // Lightbox uses a separate, larger source policy.
-  cover: '260px',
+  cover: '200px',
   hero: '320px',
-  couple: '(max-width: 767px) 44vw, (max-width: 1024px) 22vw, 16vw',
-  story: '(max-width: 767px) 72vw, (max-width: 1024px) 36vw, 26vw',
-  gallery: '(max-width: 767px) 47vw, (max-width: 1024px) 24vw, 17vw',
-  section: '(max-width: 767px) 90vw, (max-width: 1024px) 43vw, 32vw',
+  couple: '(max-width: 767px) 44vw, (max-width: 1024px) 190px, clamp(160px, 12vw, 235px)',
+  story: '(max-width: 767px) 72vw, (max-width: 1024px) 300px, clamp(250px, 20vw, 370px)',
+  gallery: '(max-width: 767px) 47vw, (max-width: 1024px) 190px, clamp(165px, 12vw, 240px)',
+  section: '(max-width: 767px) 90vw, (max-width: 1024px) 380px, clamp(320px, 24vw, 455px)',
   lightbox: '(max-width: 767px) calc(100vw - 78px), 85vw',
 };
 

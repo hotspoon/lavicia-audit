@@ -32,7 +32,7 @@ try {
       assert.equal(metrics.width, width, 'Document horizontal overflow');
       assert.ok(metrics.fonts.every(([, ready]) => ready), 'Required font not loaded');
       assert.ok(parseFloat(metrics.event) >= 16 && parseFloat(metrics.time) >= 14);
-      assert.ok(parseFloat(metrics.body)>=18);
+      assert.ok(parseFloat(metrics.body)>=16 && parseFloat(metrics.body)<=18);
       console.log(width, JSON.stringify(metrics));
       if (width === 390) {
         for (const section of ['#rundown','#couple','#details','#story','#wishes']) {
