@@ -10,7 +10,7 @@ try {
       document.addEventListener('animationstart', e=>window.motionEvents.push({name:e.animationName,target:e.target.className,at:performance.now()}));
       document.addEventListener('click', e=>{if(e.target.closest('#open-invitation'))window.openTime=performance.now()},true);
     });
-    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:4173/');
+    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:5173/');
     await page.waitForFunction(()=>document.documentElement.dataset.invitationState==='cover-ready',{},{timeout:15000});
     const cover=await page.locator('.cover-photo').evaluate(el=>({delay:getComputedStyle(el).animationDelay,duration:getComputedStyle(el).animationDuration}));
     assert.deepEqual(cover,{delay:'1.05s',duration:'1.1s'});
@@ -28,7 +28,7 @@ try {
     await page.locator('#rundown').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>document.querySelector('.rundown-reveal.revealed'));
     await page.locator('#story-next').click();
-    assert.equal(await page.locator('#story-title').textContent(),'The Growing Flame');
+    assert.equal(await page.locator('#story-title').textContent(),'Growing Together');
     assert.equal(errors.length,0,errors.join('\n'));
     console.log(JSON.stringify({width,height,stages,status:'passed'}));
     await page.close();

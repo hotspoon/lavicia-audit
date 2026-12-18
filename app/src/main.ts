@@ -30,35 +30,36 @@ function changePhoto(delta:number){photoIndex=(photoIndex+delta+photoList.length
 function closePhoto(){dialog.close();}
 dialog.querySelector('.lightbox-close')!.addEventListener('click',closePhoto);previous.addEventListener('click',()=>changePhoto(-1));next.addEventListener('click',()=>changePhoto(1));dialog.addEventListener('click',event=>{if(event.target===dialog)closePhoto();});dialog.addEventListener('keydown',event=>{if(photoList.length<2)return;if(event.key==='ArrowRight')changePhoto(1);if(event.key==='ArrowLeft')changePhoto(-1);});dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');returnFocus?.focus({preventScroll:true});});
 document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach(button=>button.addEventListener('click',()=>openPhoto(invitation.photos,Number(button.dataset.photo))));
-const toggle=el<HTMLButtonElement>('gift-toggle'),giftContent=el('gift-content');if(invitation.gift){const gift=invitation.gift;giftContent.innerHTML='';const bank=document.createElement('p');bank.textContent=`Bank ${gift.bank}`;const account=document.createElement('p');account.className='gift-account';account.textContent=gift.account;const holder=document.createElement('p');holder.textContent=`Atas nama ${gift.holder}`;const copy=document.createElement('button');copy.className='text-link';copy.textContent='Salin nomor rekening';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(gift.account);copy.textContent='Tersalin';}catch{copy.textContent='Gagal menyalin';}});const close=document.createElement('button');close.id='gift-close';close.className='text-link';close.textContent='Tutup';giftContent.append(bank,account,holder,copy,close);}
+const toggle=el<HTMLButtonElement>('gift-toggle'),giftContent=el('gift-content');if(invitation.gift){const gift=invitation.gift;giftContent.innerHTML='';const bank=document.createElement('p');bank.textContent=`Bank ${gift.bank}`;const account=document.createElement('p');account.className='gift-account';account.textContent=gift.account;const holder=document.createElement('p');holder.textContent=`Account holder: ${gift.holder}`;const copy=document.createElement('button');copy.className='text-link';copy.textContent='Copy account number';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(gift.account);copy.textContent='Copied';}catch{copy.textContent='Unable to copy';}});const close=document.createElement('button');close.id='gift-close';close.className='text-link';close.textContent='Close';giftContent.append(bank,account,holder,copy,close);}
 function setGift(state:boolean){giftContent.hidden=!state;toggle.setAttribute('aria-expanded',String(state));}toggle.addEventListener('click',()=>setGift(giftContent.hidden));el('gift-close').addEventListener('click',()=>{setGift(false);toggle.focus();});
 function countdown(){let seconds=Math.max(0,Math.floor((new Date(invitation.eventDate).getTime()-Date.now())/1000));const values={days:Math.floor(seconds/86400),hours:Math.floor(seconds/3600)%24,minutes:Math.floor(seconds/60)%60,seconds:seconds%60};for(const [name,value] of Object.entries(values)){const node=document.querySelector(`[data-count="${name}"]`);if(node)node.textContent=String(value).padStart(name==='days'?3:2,'0');}}countdown();setInterval(countdown,1000);
-el('remind-event').addEventListener('click',()=>{const stamp=new Date(invitation.eventDate).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const contents=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Wedding Invitation//EN\r\nBEGIN:VEVENT\r\nUID:evelina-kevin-wedding@invitation.local\r\nDTSTAMP:${stamp}\r\nDTSTART:${stamp}\r\nSUMMARY:Al Farisi & Azlia Wedding\r\nLOCATION:${invitation.venue}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;const url=URL.createObjectURL(new Blob([contents],{type:'text/calendar'}));const link=document.createElement('a');link.href=url;link.download='wedding.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+el('remind-event').addEventListener('click',()=>{const stamp=new Date(invitation.eventDate).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const contents=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Wedding Invitation//EN\r\nBEGIN:VEVENT\r\nUID:azlia-al-farisi-20270117@invitation.local\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}\r\nDTSTART:${stamp}\r\nDTEND:${new Date(invitation.eventEnd).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}\r\nSUMMARY:${invitation.names.join(' & ')} Wedding\r\nLOCATION:${invitation.venue}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;const url=URL.createObjectURL(new Blob([contents],{type:'text/calendar'}));const link=document.createElement('a');link.href=url;link.download='wedding.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 el<HTMLFormElement>('rsvp-form').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.currentTarget as HTMLFormElement;
   const status = el('form-status');
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+  if (submit?.disabled) return;
   const values = new FormData(form);
   const guestName = String(values.get('name') || '').trim();
   const attendance = values.get('attendance');
   const wish = String(values.get('wish') || '').trim();
   if (!guestName || (attendance !== 'attending' && attendance !== 'not-attending')) {
-    status.textContent = 'RSVP belum dapat dikirim. Periksa nama dan status kehadiran.';
+    status.textContent = 'Please enter your name and select your attendance.';
     return;
   }
   if (!supabase) {
-    status.textContent = 'RSVP belum aktif. Konfigurasi Supabase belum terbaca.';
+    status.textContent = 'RSVP is currently unavailable. Please try again later.';
     return;
   }
   if (submit) submit.disabled = true;
-  status.textContent = 'Mengirim konfirmasi...';
+  status.textContent = 'Sending confirmation…';
   try {
     await supabase.submit({ guest_name: guestName, attendance, wish });
-    status.textContent = 'Terima kasih. Konfirmasi Anda sudah terkirim.';
+    status.textContent = 'Thank you! Your confirmation has been received.';
     form.reset();
   } catch {
-    status.textContent = 'Konfirmasi belum terkirim. Silakan coba lagi.';
+    status.textContent = 'We could not confirm your submission. Please try again later.';
   } finally {
     if (submit) submit.disabled = false;
   }

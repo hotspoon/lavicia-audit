@@ -84,7 +84,7 @@ export function setupHeroZoom() {
     stage.classList.toggle('photo-zoomed', next);
     backdrop.hidden = !next;
     photo.setAttribute('aria-pressed', String(next));
-    photo.setAttribute('aria-label', next ? 'Tutup perbesaran foto' : 'Perbesar foto mempelai');
+    photo.setAttribute('aria-label', next ? 'Close enlarged photo' : 'Enlarge wedding photo');
     if (!next) photo.focus({preventScroll: true});
   };
   photo.addEventListener('click', () => setZoom(!zoomed));
