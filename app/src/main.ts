@@ -18,6 +18,8 @@ if(invitation.audioUrl){music.src=invitation.audioUrl;musicControl.addEventListe
 setupHeroZoom();
 setupReadingMotion();
 setupInvitationMotion(() => {
+  // Warm the two remaining chapter portraits after the cover gesture.
+  invitation.chapters.slice(1).forEach(chapter => { const image = new Image(); image.src = asset(chapter.image); });
   if(invitation.audioUrl){musicControl.hidden=false;void music.play().catch(()=>{});}
 });
 let chapter=0;
@@ -26,7 +28,21 @@ el('story-prev').addEventListener('click',()=>setChapter(chapter-1));el('story-n
 const dialog=el<HTMLDialogElement>('lightbox'),dialogImage=el<HTMLImageElement>('lightbox-image');const previous=dialog.querySelector<HTMLButtonElement>('.lightbox-prev')!,next=dialog.querySelector<HTMLButtonElement>('.lightbox-next')!;let photoIndex=0,photoList:string[]=[],returnFocus:HTMLElement|null=null;
 function showPhoto(){dialogImage.src=asset(photoList[photoIndex]);el('lightbox-count').textContent=photoList.length>1?`${photoIndex+1} / ${photoList.length}`:'';previous.hidden=next.hidden=photoList.length<2;}
 function openPhoto(list:string[],index:number){returnFocus=document.activeElement as HTMLElement;photoList=list;photoIndex=index;showPhoto();dialog.showModal();document.body.classList.add('modal-open');dialog.querySelector<HTMLButtonElement>('.lightbox-close')?.focus();}
-function changePhoto(delta:number){photoIndex=(photoIndex+delta+photoList.length)%photoList.length;showPhoto();}
+let galleryAnimation: Animation | undefined;
+function changePhoto(delta:number){
+  photoIndex=(photoIndex+delta+photoList.length)%photoList.length;
+  showPhoto();
+  galleryAnimation?.cancel();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const requested=dialogImage.src;
+  void dialogImage.decode().catch(()=>{}).then(()=>{
+    if(!dialog.open||dialogImage.src!==requested)return;
+    galleryAnimation=dialogImage.animate([
+      {opacity:.35,transform:`translateX(${delta*10}px) scale(.985)`},
+      {opacity:1,transform:'translateX(0) scale(1)'},
+    ],{duration:350,easing:'cubic-bezier(.2,.75,.22,1)'});
+  });
+}
 function closePhoto(){dialog.close();}
 dialog.querySelector('.lightbox-close')!.addEventListener('click',closePhoto);previous.addEventListener('click',()=>changePhoto(-1));next.addEventListener('click',()=>changePhoto(1));dialog.addEventListener('click',event=>{if(event.target===dialog)closePhoto();});dialog.addEventListener('keydown',event=>{if(photoList.length<2)return;if(event.key==='ArrowRight')changePhoto(1);if(event.key==='ArrowLeft')changePhoto(-1);});dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');returnFocus?.focus({preventScroll:true});});
 document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach(button=>button.addEventListener('click',()=>openPhoto(invitation.photos,Number(button.dataset.photo))));
