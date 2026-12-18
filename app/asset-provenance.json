@@ -120,130 +120,74 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "image-sources/jpg/AZLI3455.JPG",
-    "sha256": "3ad3d630bfb2f504b4e2b52910adc0289d4cacdfc39febb6c5c9e9c5aec04f07",
+    "path": "image-sources/jpg/AZLI3665.JPG",
+    "sha256": "8345acd0100cb3842be90ef15a36314e539730537e3c0d1dd5195aa362ee4665",
     "source": [
-      "User-selected prewedding photo: AZLI3455.JPG"
+      "User-selected prewedding photo: AZLI3665.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3458.JPG",
-    "sha256": "53c17ee3e7d0782be6edbf82a19fb4478604d4ed85de7e2d8344b4fd6d9f20c4",
+    "path": "image-sources/jpg/AZLI3672.JPG",
+    "sha256": "afe7e0164f8080f86b66f6d9e45e330ecd6a3a701246dcdcec6c939123b08f53",
     "source": [
-      "User-selected prewedding photo: AZLI3458.JPG"
+      "User-selected prewedding photo: AZLI3672.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3463.JPG",
-    "sha256": "c7e3ad3af326709a60ccc0aa85e36063a3897ac6d7d72bc50742686c5ab3df99",
+    "path": "image-sources/jpg/AZLI3674.JPG",
+    "sha256": "5f60b4b62414acc4e473ddb2abd55081a32a4484c3f42f98b8491cd7fde58ed1",
     "source": [
-      "User-selected prewedding photo: AZLI3463.JPG"
+      "User-selected prewedding photo: AZLI3674.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3469.JPG",
-    "sha256": "5bf55e54f53c3531c13a226a5edd0c55cd5c6b8370b3e74c7d9c5f6a0d676af4",
+    "path": "image-sources/jpg/AZLI3678.JPG",
+    "sha256": "c866488dd0ca082bbc4522a8537ecd577106c2d6c5080b38e2fc20bce8f192bd",
     "source": [
-      "User-selected prewedding photo: AZLI3469.JPG"
+      "User-selected prewedding photo: AZLI3678.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3476.JPG",
-    "sha256": "cfb1a8cd7d3e16255894bd1f14da16920e759698620fdeda5988f284e5043caa",
+    "path": "image-sources/jpg/AZLI3682.JPG",
+    "sha256": "b53027b339880592feadbcb5c2d56f2e6610dd4b8f3d617207227c644031c521",
     "source": [
-      "User-selected prewedding photo: AZLI3476.JPG"
+      "User-selected prewedding photo: AZLI3682.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3479.JPG",
-    "sha256": "d14919f11b2445be76bb2ede420fb5adc6194ddd5798bbe2c358e4ca16d97262",
+    "path": "image-sources/jpg/AZLI3684.JPG",
+    "sha256": "a49d5e0e2e4858f37ca370967d04f48e38a6f4c9979b5a57df63951a3672e835",
     "source": [
-      "User-selected prewedding photo: AZLI3479.JPG"
+      "User-selected prewedding photo: AZLI3684.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3486.JPG",
-    "sha256": "57ba9af4b2c7bdfd0755c90e4519230ff325e67f215e7fce6f02068ef4f1c225",
+    "path": "image-sources/jpg/AZLI3685.JPG",
+    "sha256": "7ecba4f1b79b42da6ab7dcf28ecd6f602d3f8288d0f593fea12d2a77523136ac",
     "source": [
-      "User-selected prewedding photo: AZLI3486.JPG"
+      "User-selected prewedding photo: AZLI3685.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3487.JPG",
-    "sha256": "67deb3af356b12355ebaf88d92d4f61989a27d0218147326206a755d5d0d2565",
+    "path": "image-sources/jpg/AZLI3687.JPG",
+    "sha256": "6481eca96093f48372c8aef29c88c0e37751cec8a8868a78e0f42e1581539820",
     "source": [
-      "User-selected prewedding photo: AZLI3487.JPG"
+      "User-selected prewedding photo: AZLI3687.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
   {
-    "path": "image-sources/jpg/AZLI3503.JPG",
-    "sha256": "3b65661b96bdd2bfca35562cd5d87943fd82a8a61afa9f9c1fa0a2839b3e6407",
+    "path": "image-sources/jpg/AZLI3689.JPG",
+    "sha256": "75dd3eb631ab7c2f790bf18027f322f880d7926a1b1e719903bd9edaaffffe44",
     "source": [
-      "User-selected prewedding photo: AZLI3503.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3513.JPG",
-    "sha256": "e79e75d50d57fd4e77f6e6476f0f3668f78338d3ac320938ced55b77377c0634",
-    "source": [
-      "User-selected prewedding photo: AZLI3513.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3531.JPG",
-    "sha256": "3e152b4b8da07444d69624e0c295bd70e1511d6045cb59c9d4dec616e7facb9b",
-    "source": [
-      "User-selected prewedding photo: AZLI3531.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3551.JPG",
-    "sha256": "04bf28e229e915dcb2591cfd83e7e1bcd1cd67b50d48c5eeb1602128cb78b4a5",
-    "source": [
-      "User-selected prewedding photo: AZLI3551.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3554.JPG",
-    "sha256": "565fdeafb51996abdda48d7ef0263c71c074a05ea335c910ae440da70d4236ec",
-    "source": [
-      "User-selected prewedding photo: AZLI3554.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3576.JPG",
-    "sha256": "42fddaff19ce2902efdfea8f6096662e9614f989266889ea61278612900ea441",
-    "source": [
-      "User-selected prewedding photo: AZLI3576.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3578.JPG",
-    "sha256": "3f287e46c0d3057579a0457690f32290bd016a2b3d58468a61316b7cdc1c3974",
-    "source": [
-      "User-selected prewedding photo: AZLI3578.JPG"
-    ],
-    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
-  },
-  {
-    "path": "image-sources/jpg/AZLI3622.JPG",
-    "sha256": "098bc254254715c0409b638fa23c876f9a781d3c58c760502d5dea7baed0c39f",
-    "source": [
-      "User-selected prewedding photo: AZLI3622.JPG"
+      "User-selected prewedding photo: AZLI3689.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },
@@ -252,6 +196,62 @@
     "sha256": "7fe090df82f162acf6132ca3a9f6cc750e662c697292232bce994285b4ad416b",
     "source": [
       "User-selected prewedding photo: AZLI3691.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3692.JPG",
+    "sha256": "faf6ec784f1750ffd20fca13c1c6f646a8c8589ca89aef4b1ee42ce5d8063565",
+    "source": [
+      "User-selected prewedding photo: AZLI3692.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3694.JPG",
+    "sha256": "4777b6158e5f5f51b35d4b08fcc44e865d6c2a1315c21c392aa39d93f47ecfe8",
+    "source": [
+      "User-selected prewedding photo: AZLI3694.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3695.JPG",
+    "sha256": "e4199d61ea5a9ea2e168059f4342cf99be1322c638c586062928aa00fffc7190",
+    "source": [
+      "User-selected prewedding photo: AZLI3695.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3696.JPG",
+    "sha256": "c9000f9138d8eacfd1ca60a9ffd2842de90176c45f8e141a596b9dcdfa6da308",
+    "source": [
+      "User-selected prewedding photo: AZLI3696.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3701.JPG",
+    "sha256": "cf09aa7c43b4f1177d25488c0ccef34dfbe4f83cb61d11903194c40b1a1de5da",
+    "source": [
+      "User-selected prewedding photo: AZLI3701.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3708.JPG",
+    "sha256": "0a79ae24c11cb4a7cbc495fc267de3d39be578b2ae58401ff91e041fed705093",
+    "source": [
+      "User-selected prewedding photo: AZLI3708.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3712.JPG",
+    "sha256": "14c1ba24ffbd94283f931c1e0e94dff1afb9bdc9afc4904681766aa438252e51",
+    "source": [
+      "User-selected prewedding photo: AZLI3712.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   },

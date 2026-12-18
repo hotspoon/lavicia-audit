@@ -1,26 +1,34 @@
-# Personal prewedding photo selection
+# Javanese traditional prewedding photo selection
 
-30 photos were inspected from the couple's foto-pilihan folder. The following
-18 were selected based on framing, pose, mood and suitability for the slot.
-All originals remain untouched. The selected JPEG copies remain in `image-sources/jpg/`; Phase 12 generates responsive WebP variants for deployment.
+The `adat-jawa` variant uses only the traditional Javanese session
+(AZLI3665–AZLI3719). All 55 portraits were reviewed; 18 distinct photos are
+used. Two already-selected portraits are retained. The original photos
+remain untouched; new working JPEG copies are EXIF-normalized and resized
+to a 1600px long edge (2400px for the desktop background). Phase 12 generates
+responsive WebP variants for deployment.
 
 | Slot | Source | Rationale |
 | --- | --- | --- |
-| Desktop background | AZLI3487 | Favorite; spacious full-body couple portrait, crop anchored toward faces |
-| Cover background | AZLI3503 | Intimate veil portrait, soft and monochromatic palette |
-| Opening / hero portrait | AZLI3486 | Favorite; close formal couple portrait |
-| Bride | AZLI3458 | Solo waist-up bridal portrait |
-| Groom | AZLI3455 | Solo formal groom portrait |
-| Chapter 1 | AZLI3479 | Relaxed couple portrait |
-| Chapter 2 | AZLI3576 | Interactive full-body pose |
-| Chapter 3 | AZLI3691 | Formal traditional couple portrait |
-| Gallery introductory still | AZLI3554 | Wide-feeling pose with generous room around the couple |
-| Gallery 1–8 | AZLI3463, AZLI3551, AZLI3513, AZLI3469, AZLI3531, AZLI3578, AZLI3622, AZLI3716 | Mix of classic studio, individual and cultural portraits |
-| Closing | AZLI3476 | Full-length elegant couple portrait |
+| Desktop background | AZLI3685 | Symmetrical formal couple portrait with carved gebyok |
+| Cover background | AZLI3692 | Intimate portrait, faces above the opening envelope |
+| Opening / hero portrait | AZLI3684 | Clear faces, formal close portrait |
+| Bride | AZLI3672 | Soft expression and angled waist-up pose |
+| Groom | AZLI3678 | Natural angled waist-up pose |
+| Chapter 1 | AZLI3687 | Arm-in-arm couple |
+| Chapter 2 | AZLI3689 | Holding hands and looking at each other |
+| Chapter 3 | AZLI3691 | Formal traditional couple portrait, retained |
+| Gallery introductory still | AZLI3712 | Seated couple, faces aligned for 16:9 crop |
+| Gallery 1 | AZLI3696 | Classical seated bridal portrait |
+| Gallery 2 | AZLI3708 | Relaxed couple pose |
+| Gallery 3 | AZLI3665 | Complete bridal attire |
+| Gallery 4 | AZLI3695 | Detail of keris, hands and garments |
+| Gallery 5 | AZLI3674 | Complete groom attire |
+| Gallery 6 | AZLI3701 | Seated and standing composition |
+| Gallery 7 | AZLI3682 | Black-and-white cinematic portrait |
+| Gallery 8 | AZLI3716 | Romantic kneeling portrait, retained |
+| Closing | AZLI3694 | Couple looking at each other |
 
-The reference-person photographs and baked-in reference portraits in the former
-envelope/profile assets were removed from the deployable public directory.
-Simple original CSS paper frames/pockets now display separate personal photos.
-The venue illustration and other existing decorative media are not photographs;
-they remain outside this revision and should be checked for accuracy and permission.
-No wedding film has been supplied; its former placeholder is a photograph only.
+The existing layout, decorations, typography, music, text, animation, and
+Supabase settings are unchanged. The wide gallery introductory still has
+a lower vertical focal point to frame the seated couple. It is a photo,
+not a wedding film.

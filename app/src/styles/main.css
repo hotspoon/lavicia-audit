@@ -20,7 +20,7 @@
 .paper-envelope-front{aspect-ratio:1/.64;background:linear-gradient(142deg,transparent 49.4%,#c7bba8 50%,transparent 50.6%) left bottom/50% 100% no-repeat,linear-gradient(218deg,transparent 49.4%,#c7bba8 50%,transparent 50.6%) right bottom/50% 100% no-repeat,#f5efe4;clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);border-bottom:1px solid #cfc1ac}
 .opened-paper{transform:rotate(-9deg)}
 .couple-photos > .framed-photo{width:46%;aspect-ratio:3/4;object-fit:cover;padding:3% 3% 10%;object-position:center 27%}
-.video-placeholder img{object-position:center 55%}
+.video-placeholder img{object-position:center 67%}
 
 .opened-paper::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(145deg,#f5efe4,#e5d9c8);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%);border-bottom:1px solid #cfc1ac}
 

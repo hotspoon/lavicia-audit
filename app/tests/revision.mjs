@@ -17,7 +17,8 @@ for (const chapter of invitation.chapters) {
 const allPhotos = [...Object.values(invitation.media), ...invitation.chapters.map(chapter => chapter.image), ...invitation.photos];
 assert.equal(new Set(allPhotos).size, 18);
 for (const photo of allPhotos) {
-  assert.match(photo, /^jpg\/AZLI\d+\.JPG$/);
+  const match = photo.match(/^jpg\/AZLI(\d+)\.JPG$/);
+  assert.ok(match && Number(match[1]) >= 3665 && Number(match[1]) <= 3719, 'Photo must be from the adat Jawa session: '+photo);
   await access(new URL(`../image-sources/${photo}`, import.meta.url));
 }
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
