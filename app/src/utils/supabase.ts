@@ -2,31 +2,40 @@ export type Rsvp = {
   guest_name: string;
   attendance: 'attending' | 'not-attending';
   wish: string;
+  publish_wish?: boolean;
 };
+export type PublicWish = Pick<Rsvp,'guest_name'|'attendance'|'wish'> & {created_at:string};
 
 export function createRsvpClient(url?: string, key?: string, request = fetch) {
   if (!url || !key) return null;
   const endpoint = `${url.replace(/\/+$/, '')}/rest/v1/wedding_rsvps`;
 
+  async function send(target:string, init:RequestInit){
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await request(target, {...init, signal:controller.signal});
+      if (!response.ok) throw new Error(`RSVP request failed (HTTP ${response.status})`);
+      return response;
+    } finally { clearTimeout(timeout); }
+  }
+
   return {
     async submit(rsvp: Rsvp): Promise<void> {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15000);
-      try {
-        const response = await request(endpoint, {
-          method: 'POST',
-          headers: {
-            apikey: key,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify(rsvp),
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`RSVP request failed (HTTP ${response.status})`);
-      } finally {
-        clearTimeout(timeout);
-      }
+      await send(endpoint, {
+        method: 'POST',
+        headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(rsvp),
+      });
+    },
+    async listWishes(offset=0,limit=11):Promise<PublicWish[]>{
+      const query=new URLSearchParams({
+        select:'guest_name,attendance,wish,created_at',
+        order:'created_at.desc',
+        offset:String(offset),limit:String(limit),
+      });
+      const response=await send(endpoint+'?'+query,{headers:{apikey:key}});
+      return await response.json() as PublicWish[];
     },
   };
 }

@@ -15,11 +15,13 @@ export const invitation = {
   chapters: [
     {title:'Where It All Began',image:'jpg/AZLI3479.JPG',text:'We first met at work as colleagues. Over time, our friendship grew as we got to know each other, and we decided to build a deeper connection.'},
     {title:'Growing Together',image:'jpg/AZLI3576.JPG',text:'From simple dates to everyday adventures, we made memories together and supported each other through every season of life.'},
-    {title:'The Next Chapter',image:'jpg/AZLI3691.JPG',text:'After years of sharing our lives, we decided to take the next step and begin a new chapter together as husband and wife.'}
+    {title:'The Next Chapter',image:'jpg/AZLI3691.JPG',text:'Over years of sharing our lives, we decided to take the next step and begin a new chapter together as husband and wife.'}
   ],
   photos:['jpg/AZLI3463.JPG','jpg/AZLI3551.JPG','jpg/AZLI3513.JPG','jpg/AZLI3469.JPG','jpg/AZLI3531.JPG','jpg/AZLI3578.JPG','jpg/AZLI3622.JPG','jpg/AZLI3716.JPG'],
   schedule:[['07.00','Opening Ceremony'],['08.00','The Akad'],['11.00','Reception'],['14.00','Closing']],
-  audioUrl: null as string | null,
+  audioUrl: import.meta.env?.VITE_WEDDING_AUDIO_URL || '/assets/audio/video-games.mp3',
+  audioTitle: 'Video Games — Lana Del Rey',
   videoUrl: null as string | null,
+  giftAddress: { name: 'Arista Kost', address: 'Jl. H. Ahyar No.1, RT.6/RW.5, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440', mapUrl: 'https://maps.app.goo.gl/N47VCkQniG1YvL6ZA' },
   gift: {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'} as {bank:string;account:string;holder:string} | null,
 };

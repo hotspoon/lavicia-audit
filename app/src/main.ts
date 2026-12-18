@@ -1,6 +1,7 @@
 import './styles/main.css';
 import './styles/motion.css';
 import './styles/typography.css';
+import './styles/guest-refinement.css';
 import { setupInvitationMotion, setupHeroZoom, setupReadingMotion, animateChapter } from './motion/invitation-motion';
 import { shell } from './components/shell';
 import { sections } from './components/sections';
@@ -17,10 +18,11 @@ const guest=(params.get('to')||'Our Guest').trim().slice(0,100)||'Our Guest';
 document.querySelectorAll<HTMLElement>('[data-guest]').forEach(node=>{node.textContent=guest;});
 if(params.has('to'))el<HTMLInputElement>('guest-name').value=guest;
 const music=el<HTMLAudioElement>('music'),musicControl=el<HTMLButtonElement>('music-control');
-if(invitation.audioUrl){music.src=invitation.audioUrl;musicControl.addEventListener('click',()=>{if(music.paused)void music.play().catch(()=>{});else music.pause();});music.addEventListener('play',()=>{musicControl.setAttribute('aria-label','Pause music');musicControl.textContent='♫';});music.addEventListener('pause',()=>{musicControl.setAttribute('aria-label','Play music');musicControl.textContent='♪';});}
+if(invitation.audioUrl){music.src=invitation.audioUrl;musicControl.title=invitation.audioTitle;musicControl.addEventListener('click',()=>{if(music.paused)void music.play().catch(()=>{});else music.pause();});music.addEventListener('play',()=>{musicControl.setAttribute('aria-label','Pause music');musicControl.textContent='♫';});music.addEventListener('pause',()=>{musicControl.setAttribute('aria-label','Play music');musicControl.textContent='♪';});}
 setupHeroZoom();
 setupReadingMotion();
 setupInvitationMotion(() => {
+  void loadWishes(true);
   // Warm only the immediate hero layers during the cover transition.
   document.querySelectorAll<HTMLImageElement>('.opened-hero img').forEach(image => { image.loading = 'eager'; });
   if(invitation.audioUrl){musicControl.hidden=false;void music.play().catch(()=>{});}
@@ -49,7 +51,12 @@ function changePhoto(delta:number){
 function closePhoto(){dialog.close();}
 dialog.querySelector('.lightbox-close')!.addEventListener('click',closePhoto);previous.addEventListener('click',()=>changePhoto(-1));next.addEventListener('click',()=>changePhoto(1));dialog.addEventListener('click',event=>{if(event.target===dialog)closePhoto();});dialog.addEventListener('keydown',event=>{if(photoList.length<2)return;if(event.key==='ArrowRight')changePhoto(1);if(event.key==='ArrowLeft')changePhoto(-1);});dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');returnFocus?.focus({preventScroll:true});});
 document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach(button=>button.addEventListener('click',()=>openPhoto(invitation.photos,Number(button.dataset.photo))));
-const toggle=el<HTMLButtonElement>('gift-toggle'),giftContent=el('gift-content');if(invitation.gift){const gift=invitation.gift;giftContent.innerHTML='';const bank=document.createElement('p');bank.textContent=`Bank ${gift.bank}`;const account=document.createElement('p');account.className='gift-account';account.textContent=gift.account;const holder=document.createElement('p');holder.textContent=`Account holder: ${gift.holder}`;const copy=document.createElement('button');copy.className='text-link';copy.textContent='Copy account number';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(gift.account);copy.textContent='Copied';}catch{copy.textContent='Unable to copy';}});const close=document.createElement('button');close.id='gift-close';close.className='text-link';close.textContent='Close';giftContent.append(bank,account,holder,copy,close);}
+const toggle=el<HTMLButtonElement>('gift-toggle'),giftContent=el('gift-content');if(invitation.gift){const gift=invitation.gift;const bankContent=el('gift-bank');const bank=document.createElement('p');bank.textContent=`Bank ${gift.bank}`;const account=document.createElement('p');account.className='gift-account';account.textContent=gift.account;const holder=document.createElement('p');holder.textContent=`${gift.holder}`;const copy=document.createElement('button');copy.className='text-link';copy.textContent='Copy account number';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(gift.account);copy.textContent='Copied';}catch{copy.textContent='Unable to copy';}});bankContent.append(bank,account,holder,copy);}
+el('copy-gift-address').addEventListener('click',async()=>{
+  const button=el<HTMLButtonElement>('copy-gift-address');
+  try { await navigator.clipboard.writeText(invitation.giftAddress.name+', '+invitation.giftAddress.address); button.textContent='Copied'; }
+  catch { button.textContent='Unable to copy'; }
+});
 function setGift(state:boolean){giftContent.hidden=!state;toggle.setAttribute('aria-expanded',String(state));}toggle.addEventListener('click',()=>setGift(giftContent.hidden));el('gift-close').addEventListener('click',()=>{setGift(false);toggle.focus();});
 function countdown(){let seconds=Math.max(0,Math.floor((new Date(invitation.eventDate).getTime()-Date.now())/1000));const values={days:Math.floor(seconds/86400),hours:Math.floor(seconds/3600)%24,minutes:Math.floor(seconds/60)%60,seconds:seconds%60};for(const [name,value] of Object.entries(values)){const node=document.querySelector(`[data-count="${name}"]`);if(node)node.textContent=String(value).padStart(name==='days'?3:2,'0');}}countdown();setInterval(countdown,1000);
 el('remind-event').addEventListener('click',()=>{const stamp=new Date(invitation.eventDate).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const contents=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Wedding Invitation//EN\r\nBEGIN:VEVENT\r\nUID:azlia-al-farisi-20270117@invitation.local\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}\r\nDTSTART:${stamp}\r\nDTEND:${new Date(invitation.eventEnd).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}\r\nSUMMARY:${invitation.names.join(' & ')} Wedding\r\nLOCATION:${invitation.venue}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;const url=URL.createObjectURL(new Blob([contents],{type:'text/calendar'}));const link=document.createElement('a');link.href=url;link.download='wedding.ics';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
@@ -63,6 +70,7 @@ el<HTMLFormElement>('rsvp-form').addEventListener('submit', async event => {
   const guestName = String(values.get('name') || '').trim();
   const attendance = values.get('attendance');
   const wish = String(values.get('wish') || '').trim();
+  const publishWish = values.has('publish_wish') && !!wish;
   if (!guestName || (attendance !== 'attending' && attendance !== 'not-attending')) {
     status.textContent = 'Please enter your name and select your attendance.';
     return;
@@ -74,12 +82,45 @@ el<HTMLFormElement>('rsvp-form').addEventListener('submit', async event => {
   if (submit) submit.disabled = true;
   status.textContent = 'Sending confirmation…';
   try {
-    await supabase.submit({ guest_name: guestName, attendance, wish });
+    await supabase.submit({ guest_name: guestName, attendance, wish, ...(publishWish ? {publish_wish:true} : {}) });
     status.textContent = 'Thank you! Your confirmation has been received.';
     form.reset();
+    if(publishWish) void loadWishes(true);
   } catch {
     status.textContent = 'We could not confirm your submission. Please try again later.';
   } finally {
     if (submit) submit.disabled = false;
   }
 });
+
+// Public guestbook: only messages explicitly opted in to public display.
+const wishList=el('wish-list'), wishStatus=el('wish-list-status'), wishMore=el<HTMLButtonElement>('wish-more');
+let wishOffset=0, wishLoading=false, wishRefreshPending=false;
+const wishPageSize=10;
+async function loadWishes(reset=false){
+  if(wishLoading){if(reset)wishRefreshPending=true;return;}
+  if(!supabase){wishStatus.textContent='Wedding wishes are currently unavailable.';return;}
+  wishLoading=true;wishMore.disabled=true;
+  if(reset){wishOffset=0;wishList.replaceChildren();wishMore.hidden=true;}
+  try {
+    const items=await supabase.listWishes(wishOffset,wishPageSize+1);
+    for(const item of items.slice(0,wishPageSize)){
+      const li=document.createElement('li'); li.className='wish-entry';
+      const meta=document.createElement('div');meta.className='wish-entry-meta';
+      const name=document.createElement('strong');name.textContent=item.guest_name;
+      const attendance=document.createElement('span');attendance.className='wish-attendance';
+      attendance.textContent=item.attendance==='attending'?'Attending':'Not Attending';
+      meta.append(name,attendance);
+      const time=document.createElement('time'); time.dateTime=item.created_at;
+      const date=new Date(item.created_at);
+      time.textContent=Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(date);
+      const message=document.createElement('p');message.textContent=item.wish;
+      li.append(meta,time,message);wishList.append(li);
+    }
+    wishOffset+=Math.min(items.length,wishPageSize);
+    wishMore.hidden=items.length<=wishPageSize;
+    wishStatus.textContent=wishOffset?'':'Be the first to leave a wedding wish.';
+  }catch {wishStatus.textContent='Wedding wishes are currently unavailable.';wishMore.hidden=true;}
+  finally {wishLoading=false;wishMore.disabled=false;if(wishRefreshPending){wishRefreshPending=false;void loadWishes(true);}}
+}
+wishMore.addEventListener('click',()=>void loadWishes());
