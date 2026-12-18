@@ -1,1 +1,0 @@
-Place your own approved wedding photos, fonts, music and video here. Use URLs such as `/media/cover.webp` in `src/data/invitation.ts`. This directory is the only public asset directory included in new builds. The previous `app/public/assets` capture remains in the repository for private auditing and is not distributed by the Phase 9 build.

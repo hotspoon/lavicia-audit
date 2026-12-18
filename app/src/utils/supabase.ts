@@ -32,6 +32,6 @@ export function createRsvpClient(url?: string, key?: string, request = fetch) {
 }
 
 export const supabase = createRsvpClient(
-  import.meta.env?.VITE_SUPABASE_URL,
-  import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY,
+  import.meta.env?.VITE_SUPABASE_URL || import.meta.env?.NEXT_PUBLIC_SUPABASE_URL,
+  import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env?.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
 );

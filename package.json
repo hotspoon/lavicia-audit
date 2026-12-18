@@ -8,12 +8,10 @@
     "audit:runtime": "node audit-runtime.mjs",
     "audit:phase4": "python3 audit-phase4.py",
     "audit:gaps": "node audit-gaps.mjs",
-    "dev": "npm --prefix app run dev -- --port 4173",
+    "dev": "npm --prefix app run dev -- --port 5173",
     "build:app": "npm --prefix app run build",
     "test:app": "node app/tests/smoke.mjs",
-    "test:motion": "node app/tests/motion.mjs",
-    "test:unit": "node --experimental-strip-types app/tests/presentation.mjs && node --experimental-strip-types app/tests/rsvp.mjs",
-    "qa:preview": "node app/tests/qa-preview.mjs"
+    "test:motion": "node app/tests/motion.mjs"
   },
   "devDependencies": {
     "playwright": "1.55.1"

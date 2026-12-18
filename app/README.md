@@ -1,59 +1,35 @@
-# Personal wedding invitation
+# Evelina & Kevin — Phase 6 frontend
 
-Vanilla TypeScript + Vite, with Supabase RSVP. The Phase 9 implementation is an independent editorial invitation in ivory and olive, with sample data clearly marked until personal content is available.
+Independent local implementation using the reference assets the user has authorized. The app does not run any copied WordPress, Elementor, or live RSVP scripts. Keep `reference-audit/` private; only the selected, hash-verified assets are copied into `app/public/assets/`. Review third-party video, music and font licenses before distribution.
 
-## Run locally
+## Local preview
 
-From the repository root:
+From the repository root, with the existing local Vite executable:
 
 ```sh
-npm ci
-npm --prefix app install
 npm run dev
 ```
 
-Open http://127.0.0.1:4173/?to=Tamu%20Undangan. To load updated Vite metadata configuration, stop any old dev server with Ctrl+C and start it again. This Mac also has Vite 4.0.3 and TypeScript 5.3.3 available globally/in existing dependencies; the declared newer package versions require a network install.
-
-## Personalization (Phase 10)
-
-- Edit `src/data/invitation.ts` for names, parents, initials, dates, venues, map links, story, gift and share settings. Dates include timezone offsets; the displayed timezone is configurable.
-- Place approved photos, audio and video in `public-personal/media/` and use paths like `/media/cover.webp` (URL-encode spaces in filenames). Set photo `alt` descriptions. Optional sections render only when configured; sample photo areas are labeled.
-- Set `share.url` to the final HTTPS invitation URL and `share.image` to an absolute HTTPS image URL for sharing previews. Set `preview: false` only after all sample content is replaced. Robots metadata intentionally requests no indexing; it is not actual access control.
-- The previous captured `public/assets/` directory is kept privately for audit purposes and excluded from Vite's public directory. Use only personal or appropriately licensed images, music, fonts and illustrations in the release.
-
-## Build and verification
+Open `http://127.0.0.1:4173/?to=Team%20Lavicia`. If the port is already occupied by the existing preview server, open the URL directly. On a fresh machine, install dependencies first: `cd app && npm install` (normal network required). The app package declares Vite and TypeScript; the initial build used the preinstalled Vite 4.0.3 and TypeScript 5.3.3 available on this Mac. The declared newer versions have not been installed/tested here.
 
 ```sh
 npm run build:app
-npm --prefix app run typecheck
-node --experimental-strip-types app/tests/presentation.mjs
-node --experimental-strip-types app/tests/rsvp.mjs
+npm run test:app  # while development server is running
 ```
 
-With the dev server running, execute the automated browser tests in a normal Mac Terminal:
+The test uses the root project's Playwright 1.55.1 and installed Mac Chrome; `CHROME_PATH` or `TEST_URL` may override defaults. The sandbox prevented Chrome launch, so the automated three-viewport test is prepared but has not passed. Real browser UI was verified manually by the agent at 846×772 and 1280×720; see the Phase 6 report. Run the test in normal Mac Terminal to generate `app/test-results/`.
 
-```sh
-npm run test:app
-npm run test:motion
-```
+## Scope
 
-Tests use Playwright and installed Chrome; `CHROME_PATH` and `TEST_URL` may override defaults. The smoke test intercepts all RSVP submissions and checks success and error handling without writing to Supabase. The managed execution environment could not launch Chrome, so browser interactions were separately verified using the isolated QA harness below. See `reference-audit/phase-9/final-qa.md` for evidence and gaps.
+- Static section layout, cover, preloader and opened hero. Detailed source-matched motion is Phase 7.
+- Local, typed invitation configuration in `src/data/invitation.ts`. The reference cover date (12|12|26) differs from event details (20 June 2027); countdown and ICS use the event date, pending confirmation. Text and timings remain draft reference content.
+- Working local photo preview, chapter navigation, gallery navigation, gift disclosure, guest personalization, countdown, event calendar download (not yet manually verified), location links and form validation/preview. Form does not send data.
+- No MP3, external Baskervville font files, or video binary/config were supplied in the audit yet. Existing Ibarra font provides fallback; no external hotlinks. Configure `audioUrl` with an approved local asset and `gift` with approved details in a later phase. Video currently has a static still. Do not use production gift numbers or real guest/RSVP copies from the source capture.
+- The layout is a first implementation, not a measured pixel-perfect result. Additional section spacing, typography, capture at exact reference viewport sizes, and animation require Phase 7/9 verification.
 
-### Isolated browser QA
+### Phase 7 motion validation
 
-```sh
-npm run build:app
-node app/tests/qa-preview.mjs
-```
-
-Open http://127.0.0.1:4174/?to=Tamu%20Uji (simulated 201) or http://127.0.0.1:4174/?to=Tamu%20Uji&qa=error (simulated 503). The harness is served only on localhost and injects a fake response, captures the generated calendar content and blocks all outbound connections. It does not modify the release build. Do not use it for production hosting. Stop it with Ctrl+C.
-
-After personal media and domain are ready, run Lighthouse against the actual production preview and check real iPhone Safari and Android Chrome. The asset-free preview's bundle size is not representative of the eventual page weight.
-
-## Supabase RSVP
-
-The original integration uses the Supabase Data REST API; no React or SDK dependency is needed. `app/.env` has the local URL and publishable key (ignored by Git). Use `app/.env.example` as a template and restart Vite after changes. Never put a secret or service-role key in frontend code.
-
-The migration is `supabase/migrations/202612180001_create_wedding_rsvps.sql` from the repository root. The user already applied it to the current Supabase project and verified HTTP 201 with saved data. Do not rerun the migration against the existing table. It enables RLS with anonymous insert-only permissions for form fields. Dashboard administrators can view RSVP records. No new database changes were applied during Phase 9.
-
-Public submissions are not authenticated and can be repeated. Add spam/duplicate protection before widely distributing the invitation. Opt-in display of wishes, if desired, would require a separate read policy or approved moderation flow; the existing public API does not expose the guest list.
+With `npm run dev` running from the project root, run `npm run test:motion`
+to verify the animated timeline, zoom, scroll and chapter transitions at three
+viewport sizes. Run `npm run test:app` for reduced-motion functional smoke tests.
+See `reference-audit/phase-7/implementation-report.md` for current evidence and remaining gaps.
