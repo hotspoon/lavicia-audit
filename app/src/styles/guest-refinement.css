@@ -54,30 +54,104 @@
 .gift-delivery .text-link { display: inline-block; margin-top: 15px; }
 .gift #gift-content #gift-close { display: block; margin: 25px auto 0; }
 
-/* Guestbook: individual names and messages are rendered as plain text. */
-.wishes label, .wishes legend { font-size: var(--type-small); }
+/* Guestbook: a quiet stationery-style form, with accessible labels
+   and explicit consent retained even when the visual layout is simplified. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wishes {
+  padding-inline: clamp(24px, calc(var(--column-width) * .115), 54px);
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+.wishes .section-title {
+  font-size: clamp(51px, 21cqw, 70px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.wishes > p {
+  font-size: var(--type-body);
+  line-height: 1.4;
+  color: var(--type-heading);
+  max-width: 29ch;
+  margin-bottom: 40px;
+}
+.wishes label, .wishes legend {
+  font-size: var(--type-body);
+  letter-spacing: 0;
+  color: var(--type-heading);
+}
+.required-mark { color: #a5443d; margin-left: 3px; }
 .wishes input:not([type=radio]):not([type=checkbox]), .wishes textarea {
   font-size: var(--type-body);
-  padding: 14px 13px;
-  border-radius: 6px;
+  min-height: 48px;
+  padding: 13px 15px;
+  border: 1px solid #fff8;
+  border-radius: 10px;
+  background: #fbf9f4e6;
+  margin: 0 0 22px;
+  color: var(--type-heading);
 }
-.attendance span { padding: 12px 7px; min-height: 44px; }
-.wishes .wish-consent { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 20px; line-height: 1.45; font-size: var(--type-small); }
-.wish-consent input { width: 18px; height: 18px; margin: 4px 0 0; flex: none; accent-color: #584535; }
-.rsvp-submit { font-size: var(--type-body); padding: 15px 8px; }
-.form-status { margin-top: 10px; }
-.wish-board { text-align: left; margin: 40px auto 0; }
-.wish-board h3 { font-size: clamp(20px,6cqw,24px); font-weight: 400; line-height: 1.25; margin-bottom: 18px; color: var(--type-heading); }
+.wishes input::placeholder, .wishes textarea::placeholder {
+  color: #82796e;
+  opacity: 1;
+}
+.wishes textarea {
+  min-height: 112px;
+  margin-bottom: 12px;
+}
+.wishes fieldset { margin: 0 0 22px; }
+.attendance { gap: 12px; margin: 12px 0 0; }
+.attendance span {
+  padding: 10px 6px;
+  min-height: 44px;
+  border: 1px solid #fff9;
+  border-radius: 10px;
+  background: #fbf9f4c9;
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+.attendance input:checked + span {
+  background: #49372e;
+  border-color: #49372e;
+  color: #fffaf1;
+}
+.wishes .wish-consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  line-height: 1.5;
+  font-size: var(--type-small);
+  color: var(--type-reading);
+}
+.wish-consent input { width: 17px; height: 17px; margin: 3px 0 0; flex: none; accent-color: #584535; }
+.rsvp-submit {
+  font-size: var(--type-body);
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: 12px 8px;
+  border-bottom: 1px solid #604b3e;
+}
+.form-status { margin-top: 8px; min-height: 0; padding-top: 0; }
+.form-status:empty { margin: 0; }
+.wish-board { text-align: left; margin: 20px auto 0; }
 #wish-list-status { font-size: var(--type-small); line-height: 1.5; }
 #wish-list-status:empty { display: none; }
 #wish-list { list-style: none; padding: 0; margin: 0; }
-.wish-entry { padding: 22px 0; border-bottom: 1px solid #c8bca9; overflow-wrap: anywhere; }
+.wish-entry { padding: 20px 0; border-bottom: 1px solid #c8bca977; overflow-wrap: anywhere; }
 .wish-entry:last-child { border-bottom: 0; }
-.wish-entry-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--type-heading); }
+.wish-entry-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--type-heading); }
 .wish-entry-meta strong { font-size: 1.08em; font-weight: 600; min-width: 0; }
-.wish-attendance { border: 1px solid #ad9a83; color: #523f30; border-radius: 4px; padding: 3px 9px; font-size: var(--type-small); line-height: 1.5; }
-.wish-entry time { display: block; font-family: 'DM Sans', sans-serif; font-size: var(--type-small); color: #71685a; margin-top: 7px; }
-.wish-entry p { white-space: pre-wrap; line-height: 1.65; margin-top: 13px; }
+.wish-attendance { background: #e5d9c8; color: #523f30; border-radius: 20px; padding: 3px 10px; font-size: var(--type-small); line-height: 1.45; }
+.wish-entry time { display: block; font-family: 'DM Sans', sans-serif; font-size: var(--type-small); color: #71685a; margin-top: 5px; }
+.wish-entry p { white-space: pre-wrap; line-height: 1.6; margin-top: 10px; color: var(--type-heading); }
 #wish-more { display: block; margin: 18px auto 0; }
 @media (max-width: 360px) {
   .section { padding-inline: 20px; }

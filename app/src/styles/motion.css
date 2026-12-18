@@ -77,9 +77,9 @@
       scale var(--reveal-duration,1350ms) var(--reveal-ease);
     transition-delay:var(--reveal-delay,0ms);
   }
-  .reveal-item[data-reveal="title"]{translate:0 20px;scale:.96}
-  .reveal-item[data-reveal="copy"]{translate:0 12px}
-  .reveal-item[data-reveal="meta"]{translate:0 10px}
+  .reveal-item[data-reveal="title"]{translate:0 12px;scale:.92}
+  .reveal-item[data-reveal="copy"]{translate:0 8px;scale:.97}
+  .reveal-item[data-reveal="meta"]{translate:0 8px;scale:.96}
   .reveal-item[data-reveal="photo"]{translate:0 15px;scale:.89}
   .reveal-item[data-reveal="gallery"]{translate:0 12px;scale:.91}
   .reveal-item[data-reveal="detail"]{translate:0 12px;scale:.95}

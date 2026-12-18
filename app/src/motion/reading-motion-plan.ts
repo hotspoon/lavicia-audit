@@ -1,11 +1,11 @@
 /** Original A&A scroll rhythm. Values are intentionally tuned by content role. */
 export const readingPace = {
-  title: {duration: 1600, delay: 0},
-  copy: {duration: 1350, delay: 110},
-  meta: {duration: 1300, delay: 130},
+  title: {duration: 1900, delay: 0},
+  copy: {duration: 1800, delay: 70},
+  meta: {duration: 1800, delay: 90},
   photo: {duration: 1700, delay: 80},
   gallery: {duration: 1500, delay: 40},
-  detail: {duration: 1450, delay: 100},
+  detail: {duration: 1800, delay: 80},
   closing: {duration: 1800, delay: 0},
   footer: {duration: 1450, delay: 100},
 } as const;
@@ -23,7 +23,7 @@ export const readingGroups: ReadonlyArray<{
   {selector: '.guest-greeting, .section > p, .couple-name p, #story-copy, .quote blockquote', role: 'copy'},
   {selector: '.couple-name h3, .event p, #story-title, .quote > p', role: 'meta', stagger: 60},
   {selector: '.couple-photos > img, .story-photo, .venue-art, .video-placeholder', role: 'photo', stagger: 110},
-  {selector: '.countdown, .swatches, .gift-envelope', role: 'detail'},
+  {selector: '.countdown, .swatches, .gift-envelope, #remind-event, .event .text-link', role: 'detail'},
   {selector: '.couple-ring', role: 'photo'},
   {selector: '.gallery-grid button', role: 'gallery', stagger: 120},
   {selector: '.closing-frame', role: 'closing'},
