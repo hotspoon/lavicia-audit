@@ -1,5 +1,5 @@
 # Phase 13 — Invitation readability, gift delivery, and guestbook
-- Desktop column: 35vw, bounded 420–760px; tablet adaptive, mobile full width. Body text scales from 18–26px. Verified 320, 390, 768, 1025, 1440, 1920 CSS px.
+- The original Phase 13 scale (35vw, body 18–26px) was influenced by a zoomed reference. Normalized in Phase 14: desktop 27vw bounded 360–520px, tablet 46vw bounded 360–420px, mobile full width. Body 16–18px, supporting labels 13–15px, form inputs at least 16px. Verified 320, 390, 768, 1025, 1440, 1920 CSS px, with no document or tested text overflow.
 - Removed only the dress-code color palette; retained the dress-code request.
 - Added Arista Kost delivery address, map link and address copy action inside the gift envelope.
 - Public guestbook displays opted-in name, attendance, timestamp (Asia/Jakarta), and message; 10 entries per page. All guest content is rendered as text.

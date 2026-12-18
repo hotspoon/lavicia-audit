@@ -1,54 +1,54 @@
-/* Phase 13: generous editorial column and a readable guestbook.
+/* Phase 14: normalize the earlier zoom-influenced editorial scale.
    The personal invitation retains its own typography, artwork and motion. */
 :root {
-  --column-width: clamp(420px, 35vw, 760px);
-  --type-body: clamp(18px, calc(var(--column-width) * .051), 26px);
-  --type-small: clamp(15px, calc(var(--column-width) * .037), 20px);
+  --column-width: clamp(360px, 27vw, 520px);
+  --type-body: clamp(16px, calc(var(--column-width) * .043), 18px);
+  --type-small: clamp(13px, calc(var(--column-width) * .034), 15px);
 }
 @media (min-width: 768px) and (max-width: 1024px) {
-  :root { --column-width: clamp(400px, 48vw, 520px); }
+  :root { --column-width: clamp(360px, 46vw, 420px); }
 }
 @media (max-width: 767px) {
   :root { --column-width: 100vw; }
 }
 .section {
-  padding-inline: clamp(20px, calc(var(--column-width) * .085), 58px);
+  padding-inline: clamp(20px, calc(var(--column-width) * .075), 38px);
   font-size: var(--type-body);
   line-height: 1.6;
 }
-.section-title { font-size: clamp(47px, 17.5cqw, 82px); line-height: 1.16; margin-bottom: 28px; }
-.cover-eyebrow { font-size: clamp(13px, 3.7cqw, 20px); }
-.cover h1 { font-size: clamp(48px, 15cqw, 82px); }
+.section-title { font-size: clamp(44px, 16cqw, 60px); line-height: 1.16; margin-bottom: 28px; }
+.cover-eyebrow { font-size: clamp(12px, 3.3cqw, 15px); }
+.cover h1 { font-size: clamp(45px, 14cqw, 62px); }
 .cover-guest, .cover-instruction, .guest-greeting { font-size: var(--type-body); }
-.cover-stage { width: min(320px, 43svh, 87%); }
-.portrait-copy > p:last-child { font-size: clamp(12px, 1.1vw, 19px); }
-.couple-name h3 { font-size: clamp(24px, 8cqw, 38px); }
+.cover-stage { width: min(260px, 43svh, 87%); }
+.portrait-copy > p:last-child { font-size: clamp(12px, .9vw, 15px); }
+.couple-name h3 { font-size: clamp(21px, 7cqw, 28px); }
 .person-degree { font-size: .67em; }
 .couple-name p { font-size: var(--type-body); }
-.details-title { font-size: clamp(32px, 11.5cqw, 54px); }
-.details-title .script { font-size: clamp(48px, 17cqw, 76px); }
+.details-title { font-size: clamp(29px, 11cqw, 40px); }
+.details-title .script { font-size: clamp(44px, 16cqw, 60px); }
 .countdown { gap: clamp(5px, 2cqw, 14px); }
-.countdown strong { font-size: clamp(24px, 8.5cqw, 40px); }
-.countdown small { font-size: clamp(12px, 3.1cqw, 17px); }
-.event h3 { font-size: clamp(47px, 16.5cqw, 75px); }
-.event .venue { font-size: clamp(21px, 6.5cqw, 31px); }
+.countdown strong { font-size: clamp(24px, 8.5cqw, 32px); }
+.countdown small { font-size: clamp(11px, 3.1cqw, 14px); }
+.event h3 { font-size: clamp(42px, 15cqw, 58px); }
+.event .venue { font-size: clamp(19px, 6cqw, 24px); }
 .event .address { font-size: var(--type-body); }
-.rundown-list li { font-size: clamp(18px, 5.8cqw, 29px); min-height: 110px; padding-bottom: 30px; }
-.rundown-list time { font-size: clamp(16px, 5cqw, 23px); }
+.rundown-list li { font-size: clamp(16px, 5.3cqw, 20px); min-height: 96px; padding-bottom: 27px; }
+.rundown-list time { font-size: clamp(14px, 4.6cqw, 17px); }
 .dresscode { padding-bottom: 75px; }
-.story h3 { font-size: clamp(23px, 7cqw, 32px); }
+.story h3 { font-size: clamp(21px, 6.5cqw, 26px); }
 .chapter-tabs button { font-size: var(--type-small); }
-.story #story-copy { min-height: 180px; }
+.story #story-copy { min-height: 160px; }
 .quote blockquote { font-size: var(--type-body); }
 .quote p { font-size: var(--type-small); }
-.closing-frame { width: min(100%, 360px); }
-.closing-frame h2 { font-size: clamp(35px, calc(var(--column-width) * .095), 52px); }
+.closing-frame { width: min(100%, 300px); }
+.closing-frame h2 { font-size: clamp(34px, calc(var(--column-width) * .095), 43px); }
 .closing-frame p, .wedding-hashtag { font-size: var(--type-small); }
 .music-control { width: 44px; height: 44px; font-size: 23px; bottom: 16px; }
 
 /* Gift details */
 .gift-delivery { margin-top: 32px; padding-top: 26px; border-top: 1px solid #b5a68d66; }
-.gift-delivery h3 { font-size: clamp(22px, 6.5cqw, 31px); font-weight: 400; margin-bottom: 15px; }
+.gift-delivery h3 { font-size: clamp(20px, 6cqw, 25px); font-weight: 400; margin-bottom: 15px; }
 .gift-delivery .gift-location { font-weight: 500; }
 .gift-delivery address { font-style: normal; font-size: var(--type-body); line-height: 1.5; overflow-wrap: anywhere; }
 .gift-delivery .text-link { display: inline-block; margin-top: 15px; }
@@ -67,7 +67,7 @@
 .rsvp-submit { font-size: var(--type-body); padding: 15px 8px; }
 .form-status { margin-top: 10px; }
 .wish-board { text-align: left; margin: 40px auto 0; }
-.wish-board h3 { font-size: clamp(21px,6.5cqw,30px); font-weight: 400; line-height: 1.25; margin-bottom: 18px; color: var(--type-heading); }
+.wish-board h3 { font-size: clamp(20px,6cqw,24px); font-weight: 400; line-height: 1.25; margin-bottom: 18px; color: var(--type-heading); }
 #wish-list-status { font-size: var(--type-small); line-height: 1.5; }
 #wish-list-status:empty { display: none; }
 #wish-list { list-style: none; padding: 0; margin: 0; }
