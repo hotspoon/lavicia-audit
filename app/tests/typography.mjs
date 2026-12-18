@@ -23,7 +23,7 @@ try {
         return {
           width: document.documentElement.scrollWidth,
           fonts: ['Bickham', 'Ibarra', 'DM Sans'].map(font => [font, document.fonts.check('16px "'+font+'"')]),
-          overflow: nodes.filter(el => el.scrollWidth > el.clientWidth + 2).map(el => [el.className, el.textContent, el.scrollWidth, el.clientWidth]),
+          overflow: nodes.filter(el => !el.classList.contains('visually-hidden') && el.scrollWidth > el.clientWidth + 2).map(el => [el.className, el.textContent, el.scrollWidth, el.clientWidth]),
           time: css(document.querySelector('.rundown-list time')).fontSize,
           event: css(document.querySelector('.rundown-list li')).fontSize,
           body: css(document.querySelector('#story-copy')).fontSize,
