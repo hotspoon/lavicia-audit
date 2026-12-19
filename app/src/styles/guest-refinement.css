@@ -161,7 +161,3 @@
   .rundown-list li:nth-child(even) { padding-left: 13px; }
   .attendance { gap: 6px; }
 }
-
-/* Managed verification appears only if an interaction is needed. */
-#rsvp-challenge:not(:empty) { margin: 12px 0; }
-#rsvp-challenge { max-width: 100%; }

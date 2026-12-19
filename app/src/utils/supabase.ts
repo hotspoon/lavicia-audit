@@ -11,13 +11,13 @@ export class RsvpError extends Error {
   constructor(status: number) { super('RSVP request failed (HTTP '+status+')'); this.status = status; }
 }
 
-export function createRsvpClient(url?: string, key?: string, request = fetch, secure = false) {
+export function createRsvpClient(url?: string, key?: string, request = fetch) {
   if (!url || !key) return null;
   const endpoint = `${url.replace(/\/+$/, '')}/rest/v1/wedding_rsvps`;
 
   async function send(target:string, init:RequestInit){
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), secure ? 25000 : 15000);
+    const timeout = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await request(target, {...init, signal:controller.signal});
       if (!response.ok) throw new RsvpError(response.status);
@@ -26,15 +26,7 @@ export function createRsvpClient(url?: string, key?: string, request = fetch, se
   }
 
   return {
-    async submit(rsvp: Rsvp, token?: string, website = ''): Promise<void> {
-      if (secure) {
-        if (!token) throw new RsvpError(403);
-        await send('/api/rsvp', {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({...rsvp, token, website}),
-        });
-        return;
-      }
+    async submit(rsvp: Rsvp, website = ''): Promise<void> {
       if (website) throw new RsvpError(400);
       await send(endpoint, {
         method: 'POST',
@@ -54,9 +46,7 @@ export function createRsvpClient(url?: string, key?: string, request = fetch, se
   };
 }
 
-export const turnstileSiteKey = import.meta.env?.VITE_TURNSTILE_SITE_KEY || '';
 export const supabase = createRsvpClient(
   import.meta.env?.VITE_SUPABASE_URL || import.meta.env?.NEXT_PUBLIC_SUPABASE_URL,
   import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env?.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  fetch, Boolean(turnstileSiteKey),
 );
