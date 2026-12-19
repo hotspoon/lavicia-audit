@@ -1,3 +1,5 @@
+-- HISTORICAL ONLY: Do not run with the simplified direct RSVP client.
+-- Use migrations/202612190003_restore_direct_rsvp.sql instead.
 -- RUN ONLY AFTER protected submission is tested on BOTH live domains.
 -- Public SELECT policy and existing RSVP records stay intact.
 begin;

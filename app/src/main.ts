@@ -7,8 +7,7 @@ import { shell } from './components/shell';
 import { sections } from './components/sections';
 import { invitation } from './data/invitation';
 import { updateImage, imageSizes, loadDeferredBackgrounds } from './utils/images';
-import { supabase, RsvpError, turnstileSiteKey } from './utils/supabase';
-import { verifyGuest } from './utils/turnstile';
+import { supabase, RsvpError } from './utils/supabase';
 
 const root=document.querySelector<HTMLDivElement>('#app')!;
 root.innerHTML=shell(sections());
@@ -86,15 +85,9 @@ el<HTMLFormElement>('rsvp-form').addEventListener('submit', async event => {
     return;
   }
   if (submit) submit.disabled = true;
-  status.textContent = turnstileSiteKey ? 'Verifying your request…' : 'Sending confirmation…';
+  status.textContent = 'Sending confirmation…';
   try {
-    let token: string | undefined;
-    if (turnstileSiteKey) {
-      try { token = await verifyGuest(turnstileSiteKey, el('rsvp-challenge')); }
-      catch { throw new RsvpError(403); }
-    }
-    status.textContent = 'Sending confirmation…';
-    await supabase.submit({ guest_name: guestName, attendance, wish, ...(publishWish ? {publish_wish:true} : {}) }, token, website);
+    await supabase.submit({ guest_name: guestName, attendance, wish, ...(publishWish ? {publish_wish:true} : {}) }, website);
     status.textContent = 'Thank you! Your confirmation has been received.';
     form.reset();
     if(publishWish) void loadWishes(true);
@@ -103,8 +96,6 @@ el<HTMLFormElement>('rsvp-form').addEventListener('submit', async event => {
       status.textContent = 'This confirmation has already been received.';
     else if (error instanceof RsvpError && error.status === 429)
       status.textContent = 'Please wait a few minutes before sending another confirmation.';
-    else if (error instanceof RsvpError && error.status === 403)
-      status.textContent = 'Verification could not be completed. Please try again.';
     else status.textContent = 'We could not confirm your submission. Please try again later.';
   } finally {
     if (submit) submit.disabled = false;

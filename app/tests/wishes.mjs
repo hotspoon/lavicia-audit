@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createRsvpClient } from '../src/utils/supabase.ts';
+import { createRsvpClient, RsvpError } from '../src/utils/supabase.ts';
 const calls=[];
 const sample={guest_name:'Test Guest',attendance:'attending',wish:'Congratulations!',created_at:'2026-12-18T10:00:00Z'};
 const client=createRsvpClient('https://example.supabase.co/','test-key',async(url,options)=>{
@@ -15,4 +15,14 @@ await client.submit({guest_name:'Test Guest',attendance:'attending',wish:'Congra
 assert.equal(JSON.parse(calls[1].options.body).publish_wish,true);
 await client.submit({guest_name:'Private Guest',attendance:'not-attending',wish:'Private wish'});
 assert.equal(Object.hasOwn(JSON.parse(calls[2].options.body),'publish_wish'),false);
+assert.equal(calls[1].url, 'https://example.supabase.co/rest/v1/wedding_rsvps');
+assert.equal(calls[1].options.headers.apikey, 'test-key');
+await assert.rejects(client.submit({guest_name:'Bot',attendance:'attending',wish:''}, 'filled'), error => error instanceof RsvpError && error.status === 400);
+assert.equal(calls.length, 3);
+for (const status of [409, 429]) {
+  const guardedClient = createRsvpClient('https://example.supabase.co', 'test-key',
+    async () => new Response(null, {status}));
+  await assert.rejects(guardedClient.submit({guest_name:'Test Guest',attendance:'attending',wish:''}),
+    error => error instanceof RsvpError && error.status === status);
+}
 console.log('Wedding wishes API checks passed.');
