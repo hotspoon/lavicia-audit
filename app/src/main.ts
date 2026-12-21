@@ -2,6 +2,7 @@ import './styles/main.css';
 import './styles/motion.css';
 import './styles/typography.css';
 import './styles/guest-refinement.css';
+import { render } from 'lit';
 import { setupInvitationMotion, setupHeroZoom, setupReadingMotion, animateChapter } from './motion/invitation-motion';
 import { shell } from './components/shell';
 import { sections } from './components/sections';
@@ -10,7 +11,7 @@ import { updateImage, imageSizes, loadDeferredBackgrounds } from './utils/images
 import { supabase, RsvpError } from './utils/supabase';
 
 const root=document.querySelector<HTMLDivElement>('#app')!;
-root.innerHTML=shell(sections());
+render(shell(sections()), root);
 loadDeferredBackgrounds();
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const params=new URLSearchParams(location.search);
