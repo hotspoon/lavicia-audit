@@ -82,7 +82,7 @@ export function sections(): TemplateResult {
 
     <section class="section details" id="details">
       <h2 class="details-title"><span class="script">The</span><span>Details</span></h2>
-      <img src="/assets/monochrome_masjid_v2.png" alt="Illustration of the wedding venue" class="venue-art" loading="lazy" draggable="false" />
+      <img src="/assets/monochrome_masjid.png" alt="Illustration of the wedding venue" class="venue-art" loading="lazy" draggable="false" />
       <div class="countdown" aria-label="Countdown">
         <div><strong data-count="days">000</strong><small>Day</small></div><i>:</i>
         <div><strong data-count="hours">00</strong><small>Hour</small></div><i>:</i>
@@ -111,9 +111,9 @@ export function sections(): TemplateResult {
       </div>
       <h3 id="story-title">${data.chapters[0].title}</h3><p id="story-copy">${data.chapters[0].text}</p>
       <nav class="story-nav" aria-label="Love story navigation">
-        <button id="story-prev" aria-label="Previous chapter">â†</button>
+        <button id="story-prev" aria-label="Previous chapter">Ã¢â€ Â</button>
         <div class="chapter-tabs" role="tablist" aria-label="Chapter">${data.chapters.map((_, i) => html`<button role="tab" aria-selected=${i === 0} data-chapter=${i} aria-label="Chapter ${i + 1}">0${i + 1}</button>`)}</div>
-        <button id="story-next" aria-label="Next chapter">â†’</button>
+        <button id="story-next" aria-label="Next chapter">Ã¢â€ â€™</button>
       </nav>
     </section>
 
@@ -135,8 +135,8 @@ export function sections(): TemplateResult {
 
     <section class="section quote" id="quote">
       ${img('pngwing.com-1.png', '', 'quote-mark')}
-      <blockquote>â€œAnd one of His signs is that He created for you spouses from among yourselves so that you may find comfort in them. And He has placed between you compassion and mercy. Surely in this are signs for people who reflect.â€</blockquote>
-      <p>â€” Qurâ€™an, Ar-Rum 30:21</p>
+      <blockquote>Ã¢â‚¬Å“And one of His signs is that He created for you spouses from among yourselves so that you may find comfort in them. And He has placed between you compassion and mercy. Surely in this are signs for people who reflect.Ã¢â‚¬Â</blockquote>
+      <p>Ã¢â‚¬â€ QurÃ¢â‚¬â„¢an, Ar-Rum 30:21</p>
     </section>
 
     <section class="section wishes" id="wishes">
@@ -149,7 +149,7 @@ export function sections(): TemplateResult {
         <label class="wish-consent"><input type="checkbox" name="publish_wish" /><span>Share my name, attendance and wish on this invitation.</span></label>
         <button class="rsvp-submit" type="submit">Send Confirmation</button><p class="form-status" id="form-status" role="status"></p>
       </form>
-      <div class="wish-board"><h3 class="visually-hidden">Messages from our guests</h3><p id="wish-list-status" role="status">Loading wedding wishesâ€¦</p><ol id="wish-list" aria-label="Wedding wishes"></ol><button type="button" id="wish-more" class="text-link" hidden>More wishes</button></div>
+      <div class="wish-board"><h3 class="visually-hidden">Messages from our guests</h3><p id="wish-list-status" role="status">Loading wedding wishesÃ¢â‚¬Â¦</p><ol id="wish-list" aria-label="Wedding wishes"></ol><button type="button" id="wish-more" class="text-link" hidden>More wishes</button></div>
     </section>
 
     <section class="closing" id="closing" data-background=${data.media.closing}><div class="closing-frame">${img('Frame-4.png')}<div><p>With love,</p><h2 class="script">${data.names[0]} &amp; ${data.names[1]}</h2></div></div></section>
