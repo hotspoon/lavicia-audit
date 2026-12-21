@@ -1,0 +1,163 @@
+/* Phase 14: normalize the earlier zoom-influenced editorial scale.
+   The personal invitation retains its own typography, artwork and motion. */
+:root {
+  --column-width: clamp(360px, 27vw, 520px);
+  --type-body: clamp(16px, calc(var(--column-width) * .043), 18px);
+  --type-small: clamp(13px, calc(var(--column-width) * .034), 15px);
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  :root { --column-width: clamp(360px, 46vw, 420px); }
+}
+@media (max-width: 767px) {
+  :root { --column-width: 100vw; }
+}
+.section {
+  padding-inline: clamp(20px, calc(var(--column-width) * .075), 38px);
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+.section-title { font-size: clamp(44px, 16cqw, 60px); line-height: 1.16; margin-bottom: 28px; }
+.cover-eyebrow { font-size: clamp(12px, 3.3cqw, 15px); }
+.cover h1 { font-size: clamp(45px, 14cqw, 62px); }
+.cover-guest, .cover-instruction, .guest-greeting { font-size: var(--type-body); }
+.cover-stage { width: min(260px, 43svh, 87%); }
+.portrait-copy > p:last-child { font-size: clamp(12px, .9vw, 15px); }
+.couple-name h3 { font-size: clamp(21px, 7cqw, 28px); }
+.person-degree { font-size: .67em; }
+.couple-name p { font-size: var(--type-body); }
+.details-title { font-size: clamp(29px, 11cqw, 40px); }
+.details-title .script { font-size: clamp(44px, 16cqw, 60px); }
+.countdown { gap: clamp(5px, 2cqw, 14px); }
+.countdown strong { font-size: clamp(24px, 8.5cqw, 32px); }
+.countdown small { font-size: clamp(11px, 3.1cqw, 14px); }
+.event h3 { font-size: clamp(42px, 15cqw, 58px); }
+.event .venue { font-size: clamp(19px, 6cqw, 24px); }
+.event .address { font-size: var(--type-body); }
+.rundown-list li { font-size: clamp(16px, 5.3cqw, 20px); min-height: 96px; padding-bottom: 27px; }
+.rundown-list time { font-size: clamp(14px, 4.6cqw, 17px); }
+.dresscode { padding-bottom: 75px; }
+.story h3 { font-size: clamp(21px, 6.5cqw, 26px); }
+.chapter-tabs button { font-size: var(--type-small); }
+.story #story-copy { min-height: 160px; }
+.quote blockquote { font-size: var(--type-body); }
+.quote p { font-size: var(--type-small); }
+.closing-frame { width: min(100%, 300px); }
+.closing-frame h2 { font-size: clamp(34px, calc(var(--column-width) * .095), 43px); }
+.closing-frame p, .wedding-hashtag { font-size: var(--type-small); }
+.music-control { width: 44px; height: 44px; font-size: 23px; bottom: 16px; }
+
+/* Gift details */
+.gift-delivery { margin-top: 32px; padding-top: 26px; border-top: 1px solid #b5a68d66; }
+.gift-delivery h3 { font-size: clamp(20px, 6cqw, 25px); font-weight: 400; margin-bottom: 15px; }
+.gift-delivery .gift-location { font-weight: 500; }
+.gift-delivery address { font-style: normal; font-size: var(--type-body); line-height: 1.5; overflow-wrap: anywhere; }
+.gift-delivery .text-link { display: inline-block; margin-top: 15px; }
+.gift #gift-content #gift-close { display: block; margin: 25px auto 0; }
+
+/* Guestbook: a quiet stationery-style form, with accessible labels
+   and explicit consent retained even when the visual layout is simplified. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wishes {
+  padding-inline: clamp(24px, calc(var(--column-width) * .115), 54px);
+  padding-top: 72px;
+  padding-bottom: 96px;
+}
+.wishes .section-title {
+  font-size: clamp(51px, 21cqw, 70px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.wishes > p {
+  font-size: var(--type-body);
+  line-height: 1.4;
+  color: var(--type-heading);
+  max-width: 29ch;
+  margin-bottom: 40px;
+}
+.wishes label, .wishes legend {
+  font-size: var(--type-body);
+  letter-spacing: 0;
+  color: var(--type-heading);
+}
+.required-mark { color: #a5443d; margin-left: 3px; }
+.wishes input:not([type=radio]):not([type=checkbox]), .wishes textarea {
+  font-size: var(--type-body);
+  min-height: 48px;
+  padding: 13px 15px;
+  border: 1px solid #fff8;
+  border-radius: 10px;
+  background: #fbf9f4e6;
+  margin: 0 0 22px;
+  color: var(--type-heading);
+}
+.wishes input::placeholder, .wishes textarea::placeholder {
+  color: #82796e;
+  opacity: 1;
+}
+.wishes textarea {
+  min-height: 112px;
+  margin-bottom: 12px;
+}
+.wishes fieldset { margin: 0 0 22px; }
+.attendance { gap: 12px; margin: 12px 0 0; }
+.attendance span {
+  padding: 10px 6px;
+  min-height: 44px;
+  border: 1px solid #fff9;
+  border-radius: 10px;
+  background: #fbf9f4c9;
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+.attendance input:checked + span {
+  background: #49372e;
+  border-color: #49372e;
+  color: #fffaf1;
+}
+.wishes .wish-consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  line-height: 1.5;
+  font-size: var(--type-small);
+  color: var(--type-reading);
+}
+.wish-consent input { width: 17px; height: 17px; margin: 3px 0 0; flex: none; accent-color: #584535; }
+.rsvp-submit {
+  font-size: var(--type-body);
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: 12px 8px;
+  border-bottom: 1px solid #604b3e;
+}
+.form-status { margin-top: 8px; min-height: 0; padding-top: 0; }
+.form-status:empty { margin: 0; }
+.wish-board { text-align: left; margin: 20px auto 0; }
+#wish-list-status { font-size: var(--type-small); line-height: 1.5; }
+#wish-list-status:empty { display: none; }
+#wish-list { list-style: none; padding: 0; margin: 0; }
+.wish-entry { padding: 20px 0; border-bottom: 1px solid #c8bca977; overflow-wrap: anywhere; }
+.wish-entry:last-child { border-bottom: 0; }
+.wish-entry-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--type-heading); }
+.wish-entry-meta strong { font-size: 1.08em; font-weight: 600; min-width: 0; }
+.wish-attendance { background: #e5d9c8; color: #523f30; border-radius: 20px; padding: 3px 10px; font-size: var(--type-small); line-height: 1.45; }
+.wish-entry time { display: block; font-family: 'DM Sans', sans-serif; font-size: var(--type-small); color: #71685a; margin-top: 5px; }
+.wish-entry p { white-space: pre-wrap; line-height: 1.6; margin-top: 10px; color: var(--type-heading); }
+#wish-more { display: block; margin: 18px auto 0; }
+@media (max-width: 360px) {
+  .section { padding-inline: 20px; }
+  .countdown strong { font-size: 23px; }
+  .countdown small { font-size: 11px; }
+  .rundown-list li { padding-right: 13px; }
+  .rundown-list li:nth-child(even) { padding-left: 13px; }
+  .attendance { gap: 6px; }
+}

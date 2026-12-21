@@ -1,6 +1,6 @@
 [
   {
-    "path": "assets/images/Lavicia-White-1.png",
+    "path": "image-sources/Lavicia-White-1.png",
     "sha256": "a23f13efb18eab6a7fe6c6fa5b9b1a228d8c5254b223d44d13d4a313c289a522",
     "source": [
       "https://lavicia.id/wp-content/uploads/2025/02/Lavicia-White-1.png"
@@ -8,7 +8,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/pngwing.com-1.png",
+    "path": "image-sources/pngwing.com-1.png",
     "sha256": "14f4282318fbb7f7e8e0ded5306ee08d6d06dfca13a26f86c5ce86c7c050f9a3",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/03/pngwing.com-1.png"
@@ -16,7 +16,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/BG-D2-2.jpg",
+    "path": "image-sources/BG-D2-2.jpg",
     "sha256": "392bcacf5dde69a619cb36362525bda313478d8ad92cc09baad36109cbc28514",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/09/BG-D2-2.jpg"
@@ -24,7 +24,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Detail-Acara.png",
+    "path": "image-sources/Detail-Acara.png",
     "sha256": "59dc2e7fa71e69a2779f924146c8106a60eb7b4c615d76ce26a8efa94944d90a",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/09/Detail-Acara.png"
@@ -32,15 +32,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Blurry4.jpg",
-    "sha256": "ad9980a0b83d56f64a295f40ef13c7833baf38351ecd4e0a622196cc09824785",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Blurry4.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/BulatFrame.png",
+    "path": "image-sources/BulatFrame.png",
     "sha256": "6c7ab324f627237f6be6515c6ec0613f5954aa1760590a803ebbda720296d4d4",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/BulatFrame.png"
@@ -48,7 +40,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Bunga.png",
+    "path": "image-sources/Bunga.png",
     "sha256": "fcc44a9a8ac1bb23063497bba2d7073058df5d009e9fe0b32df03b7309b8b8ba",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Bunga.png"
@@ -56,72 +48,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Depan-Frame.png",
-    "sha256": "b95621f6b87f1b595a308a970d40fa4e0d798a8de450fa7687003543b02fd6d7",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Depan-Frame.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin-1.jpg",
-    "sha256": "9577eef58b14ad40536e0345451aa7c0a662b6d51e43883fbcbfaca39599497a",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin-1.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin-2.jpg",
-    "sha256": "2c28ed284cb735752e3d12a9c9a1a1c09f54136c01c8da5eb8c8c6d0e8b6a2dd",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin-2.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin-3.jpg",
-    "sha256": "6bc6d7e0971266459df866959227f5d57a15505f0efb142131b5eee496bfc0bf",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin-3.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin-7.jpg",
-    "sha256": "cb38ed2a87d13672a7e0e2ed3de53db43223689fc919369bbba2e2e911fff7b4",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin-7.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin-e1791217407555.jpg",
-    "sha256": "91befcade886079053668d8aee667eb01989e25718878bd86f5f044a5e539644",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin-e1791217407555.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina-Kevin5-1.jpg",
-    "sha256": "74c602fffa9812432e81d0857b7318de746e22b47c3a105ea6ecc2155dbe3bdd",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin5-1.jpg",
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina-Kevin5.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Evelina.jpg",
-    "sha256": "5fec3a17806d7a52ad870981392bbeebe719bc930e41f6b08a400c17be3b4225",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Evelina.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Flwers-Lily.png",
+    "path": "image-sources/Flwers-Lily.png",
     "sha256": "8e15038a4f6e32b69e6ff929cdcd7117c7c59c5bad5bd9efe7018e6e4a3fbbd6",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Flwers-Lily.png"
@@ -129,15 +56,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Frame-2-Foto.png",
-    "sha256": "548491991b8ee9573becff7f5e8cb08423b386dd37b9773c1140bfd08b6ec650",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Frame-2-Foto.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Frame-4.png",
+    "path": "image-sources/Frame-4.png",
     "sha256": "f95f72082721dbb8865ba54b50e7fc22b602deead0fe025171f39842f3f5dfdf",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Frame-4.png"
@@ -145,31 +64,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/P-Eve.png",
-    "sha256": "cde10f6b23b913d6159084df393cd659e7967ec5ecf401b279d3e25672436738",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/P-Eve.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/P-Kevin2.png",
-    "sha256": "f1d3c324bed3c8bf242343b1932e858c571c4cec01690ac90a269db8c5b4d50f",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/P-Kevin2.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Potret-Pernikahan-di-Arsitektur-Klasik.jpg",
-    "sha256": "9c37a43e4748f774b9bfb12bd1d48d692c61e5900e6f30fabfc3f08ed5201610",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Potret-Pernikahan-di-Arsitektur-Klasik.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Ring.png",
+    "path": "image-sources/Ring.png",
     "sha256": "5b016dd0fbe8ec554814f023a3b0a7dfe425848ecff855ced421c131c669e95a",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Ring.png"
@@ -177,7 +72,7 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Stempel.png",
+    "path": "image-sources/Stempel.png",
     "sha256": "6e8b0ac20cc4a9a9a8430806339fe7cbd69228747088bed29fd44f7a045bf446",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Stempel.png"
@@ -185,26 +80,10 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "assets/images/Surat-buka.png",
-    "sha256": "0c52811aab6059f1aabdcbe7f6be92c853cd444801a87077af1164c0c7c7a044",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Surat-buka.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/Surat2.png",
+    "path": "image-sources/Surat2.png",
     "sha256": "122dc05d87f592940e48ebacbcddc8d86e80b088918616f3acb32ee292d20c77",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Surat2.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/images/belakang-frame.png",
-    "sha256": "fa871514add77ee7772ab83d3087dff592095e380684d58320971274a2f637a2",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/belakang-frame.png"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
@@ -239,5 +118,149 @@
       "https://lavicia.id/wp-content/uploads/useanyfont/720Bickham-Script.woff2"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3455.JPG",
+    "sha256": "3ad3d630bfb2f504b4e2b52910adc0289d4cacdfc39febb6c5c9e9c5aec04f07",
+    "source": [
+      "User-selected prewedding photo: AZLI3455.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3458.JPG",
+    "sha256": "53c17ee3e7d0782be6edbf82a19fb4478604d4ed85de7e2d8344b4fd6d9f20c4",
+    "source": [
+      "User-selected prewedding photo: AZLI3458.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3463.JPG",
+    "sha256": "c7e3ad3af326709a60ccc0aa85e36063a3897ac6d7d72bc50742686c5ab3df99",
+    "source": [
+      "User-selected prewedding photo: AZLI3463.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3469.JPG",
+    "sha256": "5bf55e54f53c3531c13a226a5edd0c55cd5c6b8370b3e74c7d9c5f6a0d676af4",
+    "source": [
+      "User-selected prewedding photo: AZLI3469.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3476.JPG",
+    "sha256": "cfb1a8cd7d3e16255894bd1f14da16920e759698620fdeda5988f284e5043caa",
+    "source": [
+      "User-selected prewedding photo: AZLI3476.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3479.JPG",
+    "sha256": "d14919f11b2445be76bb2ede420fb5adc6194ddd5798bbe2c358e4ca16d97262",
+    "source": [
+      "User-selected prewedding photo: AZLI3479.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3486.JPG",
+    "sha256": "57ba9af4b2c7bdfd0755c90e4519230ff325e67f215e7fce6f02068ef4f1c225",
+    "source": [
+      "User-selected prewedding photo: AZLI3486.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3487.JPG",
+    "sha256": "67deb3af356b12355ebaf88d92d4f61989a27d0218147326206a755d5d0d2565",
+    "source": [
+      "User-selected prewedding photo: AZLI3487.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3503.JPG",
+    "sha256": "3b65661b96bdd2bfca35562cd5d87943fd82a8a61afa9f9c1fa0a2839b3e6407",
+    "source": [
+      "User-selected prewedding photo: AZLI3503.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3513.JPG",
+    "sha256": "e79e75d50d57fd4e77f6e6476f0f3668f78338d3ac320938ced55b77377c0634",
+    "source": [
+      "User-selected prewedding photo: AZLI3513.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3531.JPG",
+    "sha256": "3e152b4b8da07444d69624e0c295bd70e1511d6045cb59c9d4dec616e7facb9b",
+    "source": [
+      "User-selected prewedding photo: AZLI3531.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3551.JPG",
+    "sha256": "04bf28e229e915dcb2591cfd83e7e1bcd1cd67b50d48c5eeb1602128cb78b4a5",
+    "source": [
+      "User-selected prewedding photo: AZLI3551.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3554.JPG",
+    "sha256": "565fdeafb51996abdda48d7ef0263c71c074a05ea335c910ae440da70d4236ec",
+    "source": [
+      "User-selected prewedding photo: AZLI3554.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3576.JPG",
+    "sha256": "42fddaff19ce2902efdfea8f6096662e9614f989266889ea61278612900ea441",
+    "source": [
+      "User-selected prewedding photo: AZLI3576.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3578.JPG",
+    "sha256": "3f287e46c0d3057579a0457690f32290bd016a2b3d58468a61316b7cdc1c3974",
+    "source": [
+      "User-selected prewedding photo: AZLI3578.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3622.JPG",
+    "sha256": "098bc254254715c0409b638fa23c876f9a781d3c58c760502d5dea7baed0c39f",
+    "source": [
+      "User-selected prewedding photo: AZLI3622.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3691.JPG",
+    "sha256": "7fe090df82f162acf6132ca3a9f6cc750e662c697292232bce994285b4ad416b",
+    "source": [
+      "User-selected prewedding photo: AZLI3691.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/jpg/AZLI3716.JPG",
+    "sha256": "06db93975f38dfcc07c663e76f827df7b3c3f32e43efbfc210a7c7849f8dabcd",
+    "source": [
+      "User-selected prewedding photo: AZLI3716.JPG"
+    ],
+    "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
   }
 ]
