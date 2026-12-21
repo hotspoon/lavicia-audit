@@ -1,17 +1,33 @@
 [
   {
-    "path": "image-sources/Lavicia-White-1.png",
-    "sha256": "a23f13efb18eab6a7fe6c6fa5b9b1a228d8c5254b223d44d13d4a313c289a522",
+    "path": "assets/fonts/720Bickham-Script.woff2",
+    "sha256": "02d6993490e8e8403de6774cad69067f239ce94330ddee070ff205b55ef8ca0b",
     "source": [
-      "https://lavicia.id/wp-content/uploads/2025/02/Lavicia-White-1.png"
+      "https://lavicia.id/wp-content/uploads/useanyfont/720Bickham-Script.woff2"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
-    "path": "image-sources/pngwing.com-1.png",
-    "sha256": "14f4282318fbb7f7e8e0ded5306ee08d6d06dfca13a26f86c5ce86c7c050f9a3",
+    "path": "assets/fonts/dmsans-rp2yp2ywxg089urii5-g4vlh9vod8cmcqbu0-k4.woff2",
+    "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
     "source": [
-      "https://lavicia.id/wp-content/uploads/2026/03/pngwing.com-1.png"
+      "https://lavicia.id/wp-content/uploads/elementor/google-fonts/fonts/dmsans-rp2yp2ywxg089urii5-g4vlh9vod8cmcqbu0-k4.woff2"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "assets/fonts/fa-solid-900.woff2",
+    "sha256": "d0b4256abed72481585662971262eabee345c19f837af00d7ce24239d3b40eef",
+    "source": [
+      "https://lavicia.id/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff2"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "assets/fonts/ibarrarealnova-szlfdqia-dbidccawtqzl4bzhoidkhtyeq.woff2",
+    "sha256": "a49d92a93bdf76ce1729bef9c35f3c5c047e86904f1de7d7b987680e8e58a951",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/elementor/google-fonts/fonts/ibarrarealnova-szlfdqia-dbidccawtqzl4bzhoidkhtyeq.woff2"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
@@ -20,14 +36,6 @@
     "sha256": "392bcacf5dde69a619cb36362525bda313478d8ad92cc09baad36109cbc28514",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/09/BG-D2-2.jpg"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "image-sources/Detail-Acara.png",
-    "sha256": "59dc2e7fa71e69a2779f924146c8106a60eb7b4c615d76ce26a8efa94944d90a",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/09/Detail-Acara.png"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
@@ -48,6 +56,14 @@
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
   {
+    "path": "image-sources/Detail-Acara.png",
+    "sha256": "59dc2e7fa71e69a2779f924146c8106a60eb7b4c615d76ce26a8efa94944d90a",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2026/09/Detail-Acara.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
     "path": "image-sources/Flwers-Lily.png",
     "sha256": "8e15038a4f6e32b69e6ff929cdcd7117c7c59c5bad5bd9efe7018e6e4a3fbbd6",
     "source": [
@@ -60,62 +76,6 @@
     "sha256": "f95f72082721dbb8865ba54b50e7fc22b602deead0fe025171f39842f3f5dfdf",
     "source": [
       "https://lavicia.id/wp-content/uploads/2026/10/Frame-4.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "image-sources/Ring.png",
-    "sha256": "5b016dd0fbe8ec554814f023a3b0a7dfe425848ecff855ced421c131c669e95a",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Ring.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "image-sources/Stempel.png",
-    "sha256": "6e8b0ac20cc4a9a9a8430806339fe7cbd69228747088bed29fd44f7a045bf446",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Stempel.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "image-sources/Surat2.png",
-    "sha256": "122dc05d87f592940e48ebacbcddc8d86e80b088918616f3acb32ee292d20c77",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/2026/10/Surat2.png"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/fonts/fa-solid-900.woff2",
-    "sha256": "d0b4256abed72481585662971262eabee345c19f837af00d7ce24239d3b40eef",
-    "source": [
-      "https://lavicia.id/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff2"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/fonts/dmsans-rp2yp2ywxg089urii5-g4vlh9vod8cmcqbu0-k4.woff2",
-    "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/elementor/google-fonts/fonts/dmsans-rp2yp2ywxg089urii5-g4vlh9vod8cmcqbu0-k4.woff2"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/fonts/ibarrarealnova-szlfdqia-dbidccawtqzl4bzhoidkhtyeq.woff2",
-    "sha256": "a49d92a93bdf76ce1729bef9c35f3c5c047e86904f1de7d7b987680e8e58a951",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/elementor/google-fonts/fonts/ibarrarealnova-szlfdqia-dbidccawtqzl4bzhoidkhtyeq.woff2"
-    ],
-    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
-  },
-  {
-    "path": "assets/fonts/720Bickham-Script.woff2",
-    "sha256": "02d6993490e8e8403de6774cad69067f239ce94330ddee070ff205b55ef8ca0b",
-    "source": [
-      "https://lavicia.id/wp-content/uploads/useanyfont/720Bickham-Script.woff2"
     ],
     "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   },
@@ -262,5 +222,45 @@
       "User-selected prewedding photo: AZLI3716.JPG"
     ],
     "license": "Personal prewedding photo, supplied by the couple; optimized copy for this invitation"
+  },
+  {
+    "path": "image-sources/Lavicia-White-1.png",
+    "sha256": "a23f13efb18eab6a7fe6c6fa5b9b1a228d8c5254b223d44d13d4a313c289a522",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2025/02/Lavicia-White-1.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "image-sources/pngwing.com-1.png",
+    "sha256": "14f4282318fbb7f7e8e0ded5306ee08d6d06dfca13a26f86c5ce86c7c050f9a3",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2026/03/pngwing.com-1.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "image-sources/Ring.png",
+    "sha256": "5b016dd0fbe8ec554814f023a3b0a7dfe425848ecff855ced421c131c669e95a",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2026/10/Ring.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "image-sources/Stempel.png",
+    "sha256": "6e8b0ac20cc4a9a9a8430806339fe7cbd69228747088bed29fd44f7a045bf446",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2026/10/Stempel.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
+  },
+  {
+    "path": "image-sources/Surat2.png",
+    "sha256": "122dc05d87f592940e48ebacbcddc8d86e80b088918616f3acb32ee292d20c77",
+    "source": [
+      "https://lavicia.id/wp-content/uploads/2026/10/Surat2.png"
+    ],
+    "license": "user-authorized reference assets; confirm third-party font/media scope before deployment"
   }
 ]
