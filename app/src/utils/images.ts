@@ -11,8 +11,6 @@ function entry(name: string): ImageEntry {
 const variantAt = (image: ImageEntry, width: number) =>
   image.variants.find(variant => variant.width >= width) ?? image.variants[image.variants.length - 1];
 const srcset = (image: ImageEntry) => image.variants.map(v => v.src+' '+v.width+'w').join(', ');
-const escapeAttr = (value: string) => value.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]!));
-
 export const imageSizes = {
   // These sizes match the invitation's narrow content column.
   // Lightbox uses a separate, larger source policy.
@@ -26,12 +24,37 @@ export const imageSizes = {
 };
 
 type Options = { alt?: string; className?: string; id?: string; sizes?: string; priority?: boolean; placeholder?: boolean };
+export type OptimizedImage = {
+  alt: string;
+  className: string;
+  id?: string;
+  width: number;
+  height: number;
+  sizes: string;
+  src: string;
+  srcset: string;
+  loading: 'eager' | 'lazy';
+  fetchpriority: 'high' | 'auto';
+  placeholder?: string;
+};
+
 export function optimizedImage(name: string, options: Options = {}) {
   const image = entry(name);
   const sizes = options.sizes ?? imageSizes.section;
   const fallback = variantAt(image, 640);
-  const style = options.placeholder && image.placeholder ? ` style="--image-placeholder:url('${image.placeholder}')"` : '';
-  return `<img ${options.id ? 'id="'+escapeAttr(options.id)+'" ' : ''}class="${escapeAttr(options.className ?? '')}${options.placeholder ? ' image-placeholder' : ''}" alt="${escapeAttr(options.alt ?? '')}" width="${image.width}" height="${image.height}" sizes="${escapeAttr(sizes)}" srcset="${srcset(image)}" src="${fallback.src}" loading="${options.priority ? 'eager':'lazy'}" fetchpriority="${options.priority?'high':'auto'}" decoding="async" draggable="false"${style}>`;
+  return {
+    alt: options.alt ?? '',
+    className: `${options.className ?? ''}${options.placeholder ? ' image-placeholder' : ''}`,
+    id: options.id,
+    width: image.width,
+    height: image.height,
+    sizes,
+    src: fallback.src,
+    srcset: srcset(image),
+    loading: options.priority ? 'eager' : 'lazy',
+    fetchpriority: options.priority ? 'high' : 'auto',
+    placeholder: options.placeholder ? image.placeholder : undefined,
+  } satisfies OptimizedImage;
 }
 
 export function updateImage(element: HTMLImageElement, name: string, sizes: string, priority = false) {
