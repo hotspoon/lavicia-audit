@@ -7,11 +7,12 @@ import { setupInvitationMotion, setupHeroZoom, setupReadingMotion, animateChapte
 import { shell } from './components/shell';
 import { sections } from './components/sections';
 import { invitation } from './data/invitation';
-import { updateImage, imageSizes, loadDeferredBackgrounds } from './utils/images';
+import { bindImageLoadState, updateImage, imageSizes, loadDeferredBackgrounds } from './utils/images';
 import { supabase, RsvpError } from './utils/supabase';
 
 const root=document.querySelector<HTMLDivElement>('#app')!;
 render(shell(sections()), root);
+document.querySelectorAll<HTMLImageElement>('.image-placeholder').forEach(bindImageLoadState);
 loadDeferredBackgrounds();
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 const params=new URLSearchParams(location.search);

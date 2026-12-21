@@ -67,8 +67,19 @@ export function updateImage(element: HTMLImageElement, name: string, sizes: stri
   element.decoding = 'async';
   element.srcset = srcset(image);
   element.src = variantAt(image, priority ? 960 : 640).src;
+  element.classList.remove('image-loaded');
+  bindImageLoadState(element);
   if (image.placeholder && element.classList.contains('image-placeholder')) {
     element.style.setProperty('--image-placeholder', `url('${image.placeholder}')`);
+  }
+}
+
+export function bindImageLoadState(element: HTMLImageElement) {
+  const markLoaded = () => element.classList.add('image-loaded');
+  if (element.complete) {
+    markLoaded();
+  } else {
+    element.addEventListener('load', markLoaded, { once: true });
   }
 }
 
