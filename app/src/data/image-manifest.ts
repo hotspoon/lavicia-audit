@@ -1207,5 +1207,257 @@ export default {
         "bytes": 251286
       }
     ]
+  },
+  "jpg/AZLI3651.JPG": {
+    "width": 4176,
+    "height": 2784,
+    "originalBytes": 3452847,
+    "sourceHash": "a08561cf1b40822fcc7efc53c23b2aa741a4e97e1d5fbc592e2a6bd7c54f8a4f",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3651.JPG",
+        "width": 4176,
+        "height": 2784,
+        "bytes": 3452847
+      }
+    ]
+  },
+  "jpg/AZLI3654.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 8119159,
+    "sourceHash": "5139b97c998af33d336eb324f634f74c237edaab7f2799baf2a0ba4e4ac2b575",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3654.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 8119159
+      }
+    ]
+  },
+  "jpg/AZLI3655.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 8087991,
+    "sourceHash": "8f9400412179e39fe7b5649ece1dbd823bba020195907eb1989ed2db28d68be0",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3655.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 8087991
+      }
+    ]
+  },
+  "jpg/AZLI3643.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7219053,
+    "sourceHash": "8a3100f6106f45b41d11868cd5c8b20bd3caf1afc8c8bd30a479636ea0f456d0",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3643.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7219053
+      }
+    ]
+  },
+  "jpg/AZLI3647.JPG": {
+    "width": 4176,
+    "height": 2784,
+    "originalBytes": 3377162,
+    "sourceHash": "ed8e244c7f1aca3d0dbb76c9ee1515b5eb012097dff911b7d23e4999bc35c002",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3647.JPG",
+        "width": 4176,
+        "height": 2784,
+        "bytes": 3377162
+      }
+    ]
+  },
+  "jpg/AZLI3657.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7236725,
+    "sourceHash": "8ba2c9faa4458185ee8bf6373e0fedf0be5071aaf5eedda69fda80abba60e70f",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3657.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7236725
+      }
+    ]
+  },
+  "jpg/AZLI3659.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7116986,
+    "sourceHash": "8cc8a792daaa38215044b5dd440d5b201e1109516596b985f70a62b946c319f1",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3659.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7116986
+      }
+    ]
+  },
+  "jpg/AZLI3662.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7216075,
+    "sourceHash": "5d4aa5a15ff4db720eaae2a83461b3ace3c346762dee0091a07d74893c350d93",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3662.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7216075
+      }
+    ]
+  },
+  "jpg/AZLI3649.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7143223,
+    "sourceHash": "aaf82295cd56fbf3f873756e02ae1a22b6af746bed6bc716f8e5a19dc2f05d54",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3649.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7143223
+      }
+    ]
+  },
+  "jpg/AZLI3650.JPG": {
+    "width": 4176,
+    "height": 2784,
+    "originalBytes": 3470572,
+    "sourceHash": "4b5e503710d1b28a24af25db86844f32f0e0e7188bb56c8f4d979a74e6762316",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3650.JPG",
+        "width": 4176,
+        "height": 2784,
+        "bytes": 3470572
+      }
+    ]
+  },
+  "jpg/AZLI3652.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7124106,
+    "sourceHash": "cff754dfcf66aaf54a392a76c7aa2cbfa17e6105088ea7fe86113df1ce0af328",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3652.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7124106
+      }
+    ]
+  },
+  "jpg/AZLI3653.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 8117892,
+    "sourceHash": "c4ce5298a514e72df1826acc9dbb7655a998275f51dba8a13f16e3188f30391b",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3653.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 8117892
+      }
+    ]
+  },
+  "jpg/AZLI3656.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 8142314,
+    "sourceHash": "3638700bbb573ce11c8e9a3fde7ddee31ca0155065aa7cc8f65eae3b17b96846",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3656.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 8142314
+      }
+    ]
+  },
+  "jpg/AZLI3658.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7144063,
+    "sourceHash": "e4e62af1a154e60064db0be610ccae1352f89309cc1415e756a5a61251e3c700",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3658.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7144063
+      }
+    ]
+  },
+  "jpg/AZLI3660.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 6728852,
+    "sourceHash": "2ae7a328e070ef58c454ca78f47fc4766a6b4d86afcd9d2bdd5c000fea345439",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3660.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 6728852
+      }
+    ]
+  },
+  "jpg/AZLI3664.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7222268,
+    "sourceHash": "4c01893b7e750c3e1778f89f4c58a6815a92f5e114b8b930c30cf2b5ce8bdc5b",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3664.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7222268
+      }
+    ]
+  },
+  "jpg/AZLI3641.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7236797,
+    "sourceHash": "3b9ce0f75be015a66955ade6052b31f2f0ad7969a7ba6c73aa816576503e6b4c",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3641.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7236797
+      }
+    ]
+  },
+  "jpg/AZLI3645.JPG": {
+    "width": 6720,
+    "height": 4480,
+    "originalBytes": 7191801,
+    "sourceHash": "73ae39f918c99583d0ceec58e8ee05778b1b81f63f08d66b5bd1a8631046cd39",
+    "variants": [
+      {
+        "src": "/assets/jpg/AZLI3645.JPG",
+        "width": 6720,
+        "height": 4480,
+        "bytes": 7191801
+      }
+    ]
   }
 };
