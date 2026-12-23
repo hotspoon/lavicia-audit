@@ -133,11 +133,11 @@
 /* Original A&A letterpress seal: shared by the opening button, opened card and gift. */
 .aa-seal { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #fffdf6; color: #745b40; border: 2px solid #cabda8; box-shadow: inset 0 0 0 3px #f4ebda, 0 3px 8px #34291d38; container-type: inline-size; }
 .aa-seal::before { position: absolute; inset: 8%; content: ''; border: 1px solid #ad9572; border-radius: 50%; pointer-events: none; }
-.aa-seal .aa-letter, .aa-seal .aa-amp { position: absolute; display: block; inset: auto; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; line-height: 1; color: #6b5033; transform: none; }
+.aa-seal .aa-letter, .aa-seal .aa-amp { position: absolute; display: block; inset: auto; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; line-height: 1; color: #6b5033; transform-origin: center; }
 .aa-seal .aa-letter { font-size: 53cqw; }
-.aa-seal .aa-first { left: 15%; top: 16%; }
-.aa-seal .aa-last { right: 13%; bottom: 13%; }
-.aa-seal .aa-amp { left: 42%; top: 38%; font-size: 22cqw; color: #826a49; z-index: 1; background: #fffdf6; padding: 0 2%; }
+.aa-seal .aa-first { left: 15%; top: 16%; transform: rotate(-12deg); }
+.aa-seal .aa-last { right: 13%; bottom: 13%; transform: rotate(12deg); }
+.aa-seal .aa-amp { left: 42%; top: 38%; font-size: 22cqw; color: #826a49; z-index: 1; background: #fffdf6; padding: 0 2%; transform: rotate(-4deg); }
 .cover-stamp .stamp-motion .aa-seal { position: relative; inset: auto; display: block; transform: none; }
 .hero-stamp .aa-seal { width: 100%; }
 .gift-envelope .aa-seal { width: 58px; flex: 0 0 58px; }
