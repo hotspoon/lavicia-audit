@@ -20,7 +20,7 @@ export const invitation = {
   photos:['jpg/AZLI3696.JPG','jpg/AZLI3708.JPG','jpg/AZLI3665.JPG','jpg/AZLI3695.JPG','jpg/AZLI3674.JPG','jpg/AZLI3701.JPG','jpg/AZLI3682.JPG','jpg/AZLI3716.JPG','jpg/AZLI3649.JPG','jpg/AZLI3650.JPG','jpg/AZLI3652.JPG','jpg/AZLI3653.JPG','jpg/AZLI3656.JPG','jpg/AZLI3658.JPG','jpg/AZLI3660.JPG','jpg/AZLI3664.JPG'],
   schedule:[['07.00','Opening Ceremony'],['08.00','The Akad'],['11.00','Reception'],['14.00','Closing']],
   audioUrl: import.meta.env?.VITE_WEDDING_AUDIO_URL || '/assets/audio/video-games.mp3',
-  audioTitle: 'Video Games â€” Lana Del Rey',
+  audioTitle: 'Video Games — Lana Del Rey',
   videoUrl: null as string | null,
   giftAddress: { name: 'Arista Kost', address: 'Jl. H. Ahyar No.1, RT.6/RW.5, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440', mapUrl: 'https://maps.app.goo.gl/N47VCkQniG1YvL6ZA' },
   gift: {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'} as {bank:string;account:string;holder:string} | null,
