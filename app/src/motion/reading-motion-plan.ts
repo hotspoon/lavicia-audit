@@ -27,7 +27,7 @@ export const readingGroups: ReadonlyArray<{
   {selector: '.couple-ring', role: 'photo'},
   {selector: '.gallery-grid button', role: 'gallery', stagger: 120},
   {selector: '.closing-frame', role: 'closing'},
-  {selector: '.footer-monogram, .wedding-hashtag', role: 'footer', stagger: 100},
+  {selector: '.footer-monogram', role: 'footer', stagger: 100},
 ];
 
 export const revealThreshold = 0.14;
