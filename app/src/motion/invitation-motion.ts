@@ -3,6 +3,7 @@ import { readingGroups, readingPace, revealThreshold, revealBottomMargin, maxSta
 const byId = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const layoutViewportHeight = () => document.documentElement.clientHeight || window.innerHeight;
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 
 // Await the actual finite CSS animation rather than chaining fixed delays.
@@ -125,7 +126,7 @@ export function setupReadingMotion() {
     for (const entry of entries) {
       const item = entry.target as HTMLElement;
       // The small fallback threshold handles a tall element without leaving it hidden.
-      const tall = entry.boundingClientRect.height > (entry.rootBounds?.height ?? innerHeight) * 1.5;
+      const tall = entry.boundingClientRect.height > (entry.rootBounds?.height ?? layoutViewportHeight()) * 1.5;
       if (!entry.isIntersecting || (!tall && entry.intersectionRatio < revealThreshold)) continue;
       if (performance.now() < fastUntil) item.classList.add('reveal-quick');
       item.classList.add('revealed');
@@ -194,7 +195,7 @@ export function setupReadingMotion() {
     frame = 0;
     if (!list.offsetHeight) return;
     const rect = list.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (innerHeight * .68 - rect.top) / rect.height));
+    const progress = Math.min(1, Math.max(0, (layoutViewportHeight() * .68 - rect.top) / rect.height));
     list.style.setProperty('--rundown-progress', `${progress * 100}%`);
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

@@ -124,7 +124,7 @@ button {
 }
 .invitation-shell {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100svh;
 }
 .portrait {
     position: fixed;
@@ -155,7 +155,7 @@ button {
 .invitation {
     margin-left: calc(100% - var(--column-width));
     width: var(--column-width);
-    min-height: 100vh;
+    min-height: 100svh;
     position: relative;
     background: var(--paper) var(--paper-image, none) center top/100% auto
         repeat-y;
