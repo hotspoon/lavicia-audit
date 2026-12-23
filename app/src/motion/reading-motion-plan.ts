@@ -23,7 +23,7 @@ export const readingGroups: ReadonlyArray<{
   {selector: '.guest-greeting, .section > p, .couple-name p, #story-copy, .quote blockquote', role: 'copy'},
   {selector: '.couple-name h3, .event p, #story-title, .quote > p', role: 'meta', stagger: 60},
   {selector: '.couple-photos > img, .story-photo, .venue-art, .video-placeholder', role: 'photo', stagger: 110},
-  {selector: '.countdown, .swatches, .gift-envelope, #remind-event, .event .text-link', role: 'detail'},
+  {selector: '.countdown, .swatches, #remind-event, .event .text-link', role: 'detail'},
   {selector: '.couple-ring', role: 'photo'},
   {selector: '.gallery-grid button', role: 'gallery', stagger: 120},
   {selector: '.closing-frame', role: 'closing'},
