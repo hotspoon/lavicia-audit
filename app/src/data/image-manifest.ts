@@ -530,32 +530,6 @@ export default {
       }
     ]
   },
-  "jpg-v2/azli3673.jpg": {
-    "width": 2784,
-    "height": 4176,
-    "originalBytes": 4337390,
-    "sourceHash": "00d68b6383732a9316d8b10b8bd425dfe5a2e170859152233a0854c35f91c032",
-    "variants": [
-      {
-        "src": "/assets/optimized/azli3673-320-242d4b07a994.webp",
-        "width": 320,
-        "height": 480,
-        "bytes": 46988
-      },
-      {
-        "src": "/assets/optimized/azli3673-540-20997f9938a9.webp",
-        "width": 540,
-        "height": 810,
-        "bytes": 98160
-      },
-      {
-        "src": "/assets/optimized/azli3673-2784-fb5b537f53eb.webp",
-        "width": 2784,
-        "height": 4176,
-        "bytes": 915768
-      }
-    ]
-  },
   "jpg-v2/AZLI3678-profile.JPG": {
     "width": 2784,
     "height": 4176,

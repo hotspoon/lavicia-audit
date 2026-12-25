@@ -3,8 +3,8 @@
   <rect width="64" height="64" rx="14" fill="#eee9dd"/>
   <circle cx="32" cy="32" r="25" fill="#fffdf6" stroke="#cabda8" stroke-width="2"/>
   <g fill="#6b5033" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" font-weight="400">
-    <text x="13" y="29" transform="rotate(-12 13 29)">A</text>
-    <text x="28" y="37" font-size="15" fill="#826a49">&amp;</text>
-    <text x="38" y="52" transform="rotate(12 38 52)">A</text>
+    <text x="13" y="29" transform="rotate(-8 13 29)">A</text>
+    <text x="34" y="37" font-size="15" fill="#826a49">&amp;</text>
+    <text x="35" y="52" transform="rotate(-8 35 52)">A</text>
   </g>
 </svg>
