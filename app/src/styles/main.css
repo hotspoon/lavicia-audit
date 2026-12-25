@@ -1088,7 +1088,7 @@ footer img {
     right: 9%;
     bottom: -2%;
     left: 9%;
-    padding: 0 6px;
+    padding: 0 6px 6px;
     color: var(--type-heading);
     font-family: var(--serif);
     font-size: clamp(13px, 3.4cqw, 17px);
