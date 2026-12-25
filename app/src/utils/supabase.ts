@@ -17,10 +17,6 @@ export class RsvpError extends Error {
   }
 }
 
-export class RsvpError extends Error {
-  readonly status: number;
-  constructor(status: number) { super('RSVP request failed (HTTP '+status+')'); this.status = status; }
-}
 
 export function createRsvpClient(url?: string, key?: string, request = fetch) {
   if (!url || !key) return null;
