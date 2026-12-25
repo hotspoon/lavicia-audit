@@ -82,6 +82,9 @@
   max-width: 29ch;
   margin-bottom: 40px;
 }
+.wishes form {
+  width: 100%;
+}
 .wishes label, .wishes legend {
   font-size: var(--type-body);
   letter-spacing: 0;
@@ -103,6 +106,7 @@
   opacity: 1;
 }
 .wishes textarea {
+  display: block;
   min-height: 112px;
   margin-bottom: 12px;
 }
@@ -123,9 +127,9 @@
   color: #fffaf1;
 }
 .guest-count-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
-.guest-count-options label { min-width: 0; }
+.guest-count-options label { display: flex; min-width: 0; }
 .guest-count-options input { position: absolute; opacity: 0; }
-.guest-count-options span { display: grid; gap: 2px; padding: 10px 12px; min-height: 62px; border: 1px solid #fff9; border-radius: 10px; background: #fbf9f4c9; }
+.guest-count-options span { display: grid; width: 100%; gap: 2px; padding: 10px 12px; min-height: 62px; border: 1px solid #fff9; border-radius: 10px; background: #fbf9f4c9; cursor: pointer; }
 .guest-count-options strong { font-size: var(--type-body); font-weight: 600; }
 .guest-count-options small { font-size: var(--type-small); line-height: 1.35; }
 .guest-count-options input:checked + span { background: #49372e; border-color: #49372e; color: #fffaf1; }

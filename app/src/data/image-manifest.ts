@@ -530,7 +530,7 @@ export default {
       }
     ]
   },
-  "jpg-v2/AZLI3673.JPG": {
+  "jpg-v2/azli3673.jpg": {
     "width": 2784,
     "height": 4176,
     "originalBytes": 4337390,
