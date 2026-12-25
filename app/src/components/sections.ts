@@ -68,7 +68,7 @@ const image = (name: string, options: Parameters<typeof optimizedImage>[1] = {})
 export function sections(): TemplateResult {
   return html`
     <section class="section couple" id="couple">
-      <p class="guest-greeting">Dear Mr-Mrs-Ms,<br /><span data-guest>Our Guest</span></p>
+      <p class="guest-greeting">Dear <span data-guest>Our Guest</span></p>
       ${heading('Bride & Groom')}
       <p>By the grace of Allah and the blessings of our families, together with our parents we request the honour of your presence and your blessings on our wedding.</p>
       <div class="couple-photos">

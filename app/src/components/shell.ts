@@ -77,7 +77,7 @@ export function shell(content: TemplateResult) {
                 <span class="stamp-motion">${monogram()}</span>
               </button>
             </div>
-            <p class="cover-guest">Dear Mr/Mrs/Ms,<br /><span data-guest>Our Guest</span></p>
+            <p class="cover-guest">Dear <span data-guest>Our Guest</span></p>
             <p class="cover-instruction">Open the envelope, step into our day</p>
           </div>
         </section>
