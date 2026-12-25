@@ -283,14 +283,17 @@ el<HTMLFormElement>("rsvp-form").addEventListener("submit", async (event) => {
   const values = new FormData(form);
   const guestName = String(values.get("name") || "").trim();
   const attendance = values.get("attendance");
+  const guestCountValue = values.get("guest_count");
+  const guestCount = guestCountValue === "1" || guestCountValue === "2" ? Number(guestCountValue) as 1 | 2 : null;
   const wish = String(values.get("wish") || "").trim();
   const publishWish = values.has("publish_wish") && !!wish;
   const website = String(values.get("website") || "");
   if (
     !guestName ||
-    (attendance !== "attending" && attendance !== "not-attending")
+    (attendance !== "attending" && attendance !== "not-attending") ||
+    guestCount === null
   ) {
-    status.textContent = "Please enter your name and select your attendance.";
+    status.textContent = "Please enter your name, attendance and number of guests.";
     return;
   }
   if (website) {
@@ -310,6 +313,7 @@ el<HTMLFormElement>("rsvp-form").addEventListener("submit", async (event) => {
       {
         guest_name: guestName,
         attendance,
+        guest_count: guestCount,
         wish,
         ...(publishWish ? { publish_wish: true } : {}),
       },
@@ -368,7 +372,9 @@ async function loadWishes(reset = false) {
       const attendance = document.createElement("span");
       attendance.className = "wish-attendance";
       attendance.textContent =
-        item.attendance === "attending" ? "Attending" : "Not Attending";
+        item.attendance === "attending"
+          ? `Attending · ${item.guest_count === 2 ? "2 guests" : "1 guest"}`
+          : "Unable to attend";
       meta.append(name, attendance);
       const time = document.createElement("time");
       time.dateTime = item.created_at;

@@ -39,7 +39,11 @@ try {
 
     const photo = /^jpg\//.test(key);
     const png = extname(input).toLowerCase() === '.png';
-    const name = basename(input, extname(input)).toLowerCase();
+    const sourceName = basename(input, extname(input));
+    const name = sourceName
+      .replace(/^profile used (azli\d+)$/i, '$1-profile')
+      .replace(/^used /i, '')
+      .toLowerCase();
     const options = png
       ? { quality: 88, alphaQuality: 100, effort: 4 }
       : { quality: photo ? 85 : 88, effort: 4, smartSubsample: true };

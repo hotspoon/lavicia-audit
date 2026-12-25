@@ -19,6 +19,18 @@ npm run test:app  # while development server is running
 
 The test uses the root project's Playwright 1.55.1 and installed Mac Chrome; `CHROME_PATH` or `TEST_URL` may override defaults. The sandbox prevented Chrome launch, so the automated three-viewport test is prepared but has not passed. Real browser UI was verified manually by the agent at 846×772 and 1280×720; see the Phase 6 report. Run the test in normal Mac Terminal to generate `app/test-results/`.
 
+## Supabase RSVP setup
+
+The RSVP form sends `guest_count` and the public wishes query reads it back.
+Run `supabase/migrations/202612240001_add_guest_count.sql` against the same
+Supabase project configured by `VITE_SUPABASE_URL` before deploying the
+frontend. A migration file in this repository does not change the remote
+database until it is applied.
+
+In the Supabase dashboard, open **SQL Editor**, paste the migration contents,
+and run it once. Restart the Vite dev server after changing `.env` so it reloads
+the environment values.
+
 ## Scope
 
 - Static section layout, cover, preloader and opened hero. Detailed source-matched motion is Phase 7.
