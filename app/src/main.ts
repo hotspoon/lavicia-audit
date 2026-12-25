@@ -301,6 +301,10 @@ el<HTMLFormElement>("rsvp-form").addEventListener("submit", async (event) => {
       "We could not confirm your submission. Please try again.";
     return;
   }
+  if (website) {
+    status.textContent = 'We could not confirm your submission. Please try again.';
+    return;
+  }
   if (!supabase) {
     status.textContent =
       "RSVP is currently unavailable. Please try again later.";
