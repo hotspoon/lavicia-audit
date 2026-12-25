@@ -394,10 +394,10 @@ button {
     object-fit: contain;
     filter: drop-shadow(0 5px 7px #33271915);
 }
-.couple-photos > img:first-child {
+.couple-photos > .couple-portrait:first-child {
     transform: rotate(-10deg) translate(6px, -17px);
 }
-.couple-photos > img:nth-child(2) {
+.couple-photos > .couple-portrait:nth-child(2) {
     transform: rotate(9deg) translate(-6px, 18px);
 }
 .couple-name {
@@ -1071,12 +1071,30 @@ footer img {
 .opened-paper {
     transform: rotate(-9deg);
 }
-.couple-photos > .framed-photo {
+.couple-photos > .couple-portrait {
+    position: relative;
     width: 46%;
+    margin: 0;
+}
+.couple-photos > .couple-portrait .framed-photo {
+    width: 100%;
     aspect-ratio: 3/4;
     object-fit: cover;
     padding: 3% 3% 10%;
     object-position: center 27%;
+}
+.couple-portrait figcaption {
+    position: absolute;
+    right: 9%;
+    bottom: -2%;
+    left: 9%;
+    padding: 0 6px;
+    color: var(--type-heading);
+    font-family: var(--serif);
+    font-size: clamp(13px, 3.4cqw, 17px);
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
 }
 .video-placeholder img {
     object-position: center 67%;

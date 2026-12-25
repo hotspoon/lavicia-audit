@@ -72,8 +72,14 @@ export function sections(): TemplateResult {
       ${heading('Bride & Groom')}
       <p>By the grace of Allah and the blessings of our families, together with our parents we request the honour of your presence and your blessings on our wedding.</p>
       <div class="couple-photos">
-        ${img(data.media.bride, 'Azlia', 'framed-photo')}
-        ${img(data.media.groom, 'Hamzah Al Farisi', 'framed-photo')}
+        <figure class="couple-portrait">
+          ${img(data.media.bride, 'Azlia', 'framed-photo')}
+          <figcaption>${data.names[0]}</figcaption>
+        </figure>
+        <figure class="couple-portrait">
+          ${img(data.media.groom, 'Hamzah Al Farisi', 'framed-photo')}
+          <figcaption>${data.names[1]}</figcaption>
+        </figure>
         <span class="couple-ring">${img('Ring.png')}</span>
       </div>
       <div class="couple-name"><h3 aria-label=${data.fullNames[0]}>${personName(data.fullNames[0])}</h3><p>Daughter of<br />${data.parents[0]}</p></div>
