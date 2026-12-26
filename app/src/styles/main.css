@@ -259,7 +259,7 @@ button {
     overflow: hidden;
 }
 .hero-stage {
-    width: min(460px, calc(86svh * 0.5625), calc(100% - 20px));
+    width: min(460px, calc(100% - 20px));
     aspect-ratio: 9/16;
     position: relative;
     flex: none;
@@ -951,7 +951,7 @@ footer img {
         font-size: 50px;
     }
     .hero-stage {
-        width: min(460px, calc(86svh * 0.5625), calc(100% + 20px));
+        width: min(460px, calc(100% + 20px));
         transform: translateY(-19px);
     }
     .photo-hint {
