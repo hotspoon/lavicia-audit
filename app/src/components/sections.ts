@@ -88,7 +88,7 @@ export function sections(): TemplateResult {
 
     <section class="section details" id="details">
       <h2 class="details-title"><span class="script">The</span><span>Details</span></h2>
-      <img src="/assets/monochrome_masjid.png" alt="Illustration of the wedding venue" class="venue-art" loading="lazy" draggable="false" />
+      ${image('monochrome_masjid.png', { alt: 'Illustration of the wedding venue', className: 'venue-art', sizes: imageSizes.section })}
       <div class="countdown" aria-label="Countdown">
         <div><strong data-count="days">000</strong><small>Day</small></div><i>:</i>
         <div><strong data-count="hours">00</strong><small>Hour</small></div><i>:</i>
