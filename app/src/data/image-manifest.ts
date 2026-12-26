@@ -2083,26 +2083,26 @@ export default {
   "monochrome_masjid.png": {
     "width": 1448,
     "height": 1086,
-    "originalBytes": 2758977,
-    "sourceHash": "d0b6e6e939d9ecff2b9f2913403fb8a4b341a7c4eef03a07332a327527ba99c5",
+    "originalBytes": 2003729,
+    "sourceHash": "37851ca89a3adbdc7c75b1a1ff594fa5e3254b2093c0ac01b3ffdfc39af3ab84",
     "variants": [
       {
-        "src": "/assets/optimized/monochrome_masjid-320-0caf6556c788.webp",
+        "src": "/assets/optimized/monochrome_masjid-320-875880081369.webp",
         "width": 320,
         "height": 240,
-        "bytes": 34630
+        "bytes": 30874
       },
       {
-        "src": "/assets/optimized/monochrome_masjid-540-feb8e7d5fbe9.webp",
+        "src": "/assets/optimized/monochrome_masjid-540-b130f0602961.webp",
         "width": 540,
         "height": 405,
-        "bytes": 92788
+        "bytes": 76564
       },
       {
-        "src": "/assets/optimized/monochrome_masjid-1448-5e734c6cfb80.webp",
+        "src": "/assets/optimized/monochrome_masjid-1448-7512079fad0a.webp",
         "width": 1448,
         "height": 1086,
-        "bytes": 380558
+        "bytes": 356978
       }
     ]
   },
