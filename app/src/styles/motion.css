@@ -16,7 +16,7 @@
 .photo-zoomed .hero-photo{z-index:21;transform:var(--zoom-transform);cursor:zoom-out}
 .photo-zoomed .hero-photo img{animation-play-state:paused}
 .photo-zoomed .photo-hint{visibility:hidden}
-.cover-closing{position:absolute;inset:0 0 auto;min-height:100svh;z-index:10;pointer-events:none}
+.cover-closing{position:absolute;inset:0 0 auto;min-height:100lvh;z-index:10;pointer-events:none}
 .couple-photos{position:relative}
 .couple-ring{position:absolute;z-index:20;width:25%;left:50%;top:103px;transform:translateX(-50%);pointer-events:none}
 .couple-ring img{width:100%}
@@ -62,7 +62,7 @@
   .hero-play .hero-lily{animation:hero-arrive .9s .83s var(--ease-arrive) both;--entry-x:-12px;--entry-y:16px}
   .hero-play .hero-stamp{animation:seal-arrive .62s 1.04s var(--ease-arrive) both}
   .hero-play .photo-hint{animation:rise-in .65s 1.3s var(--ease-arrive) both}
-  .hero-play .hero-photo img{animation:none;transform-origin:center}
+  .hero-play .hero-photo img{animation:photo-float 6.4s 1.2s ease-in-out infinite;transform-origin:center}
   .hero-play .hero-flower img{animation:flower-sway 6.8s 1.4s ease-in-out infinite;transform-origin:50% 100%}
   .hero-play .hero-lily img{animation:lily-sway 8s 1.5s ease-in-out infinite;transform-origin:48% 100%}
   .photo-zoomed .hero-photo img,.hero-offscreen .hero-layer img,.hero-offscreen .hero-photo img{animation-play-state:paused}
