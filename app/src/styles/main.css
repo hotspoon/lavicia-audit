@@ -166,7 +166,7 @@ button {
 .cover {
     container-type: inline-size;
     position: relative;
-    min-height: 100lvh;
+    min-height: 100svh;
     overflow: hidden;
     background:
         linear-gradient(#14120d77, #14120d66),
@@ -175,7 +175,7 @@ button {
     text-align: center;
 }
 .cover-content {
-    padding: clamp(80px, 17.2lvh, 155px) 16px 46px;
+    padding: clamp(80px, 17.2svh, 155px) 16px 46px;
 }
 .cover-eyebrow {
     text-transform: uppercase;
@@ -189,7 +189,7 @@ button {
 }
 .cover-stage {
     position: relative;
-    width: min(260px, 44.72lvh, 100%);
+    width: min(260px, 44.72svh, 100%);
     aspect-ratio: 230/288;
     margin: -30px auto 0;
     isolation: isolate;
@@ -251,15 +251,15 @@ button {
     display: inline-block;
 }
 .opened-hero {
-    height: 100lvh;
-    min-height: 100lvh;
+    height: 100svh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
 }
 .hero-stage {
-    width: min(460px, calc(86lvh * 0.5625), calc(100% - 20px));
+    width: min(460px, calc(86svh * 0.5625), calc(100% - 20px));
     aspect-ratio: 9/16;
     position: relative;
     flex: none;
@@ -945,13 +945,13 @@ footer img {
         width: 100%;
     }
     .cover-content {
-        padding-top: clamp(45px, 10.5lvh, 110px);
+        padding-top: clamp(45px, 10.5svh, 110px);
     }
     .cover h1 {
         font-size: 50px;
     }
     .hero-stage {
-        width: min(460px, calc(86lvh * 0.5625), calc(100% + 20px));
+        width: min(460px, calc(86svh * 0.5625), calc(100% + 20px));
         transform: translateY(-19px);
     }
     .photo-hint {
