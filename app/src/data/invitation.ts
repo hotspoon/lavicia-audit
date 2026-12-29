@@ -2,7 +2,7 @@ export const invitation = {
   // Bride first in every public display.
   names: ['Azlia', 'Al Farisi'],
   fullNames: ['Azlia Saraswati Pramono, S.Pd., M.Pd.', 'Hamzah Al Farisi, S.Tr.Kom.'],
-  parents: ['Mr. Adi Pramono and Mrs. Darminah', 'Mr. Nur Choliq and Mrs. Muyaik Ayati'],
+  parents: ['Mr. Adi Pramono and Mrs. Darminah', 'Mr. Nurcholiq and Mrs. Muyaik Ayati'],
   monogram: 'A&A',
   hashtag: '#ALifestartwithAZLIA',
   coverDate: '17 | 01 | 27',
