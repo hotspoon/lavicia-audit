@@ -82,8 +82,8 @@ export function sections(): TemplateResult {
         </figure>
         <span class="couple-ring">${img('Ring.png')}</span>
       </div>
-      <div class="couple-name"><h3 aria-label=${data.fullNames[0]}>${personName(data.fullNames[0])}</h3><p>Daughter of<br />${data.parents[0]}</p></div>
-      <div class="couple-name"><h3 aria-label=${data.fullNames[1]}>${personName(data.fullNames[1])}</h3><p>Son of<br />${data.parents[1]}</p></div>
+      <div class="couple-name"><h3 aria-label=${data.fullNames[0]}>${personName(data.fullNames[0])}</h3><p>${data.birthOrder[0]} of<br />${data.parents[0]}</p></div>
+      <div class="couple-name"><h3 aria-label=${data.fullNames[1]}>${personName(data.fullNames[1])}</h3><p>${data.birthOrder[1]} of<br />${data.parents[1]}</p></div>
     </section>
 
     <section class="section details" id="details">

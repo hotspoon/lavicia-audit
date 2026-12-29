@@ -3,6 +3,7 @@ export const invitation = {
   names: ['Azlia', 'Al Farisi'],
   fullNames: ['Azlia Saraswati Pramono, S.Pd., M.Pd.', 'Hamzah Al Farisi, S.Tr.Kom.'],
   parents: ['Mr. Adi Pramono and Mrs. Darminah', 'Mr. Nurcholiq and Mrs. Muyaik Ayati'],
+  birthOrder: ['First of two children', 'Second of three children'],
   monogram: 'A&A',
   hashtag: '#ALifestartwithAZLIA',
   coverDate: '17 | 01 | 27',
