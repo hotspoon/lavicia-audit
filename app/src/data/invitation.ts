@@ -22,5 +22,8 @@ export const invitation = {
   audioUrl: import.meta.env?.VITE_WEDDING_AUDIO_URL || '/assets/audio/video-games.mp3',
   audioTitle: 'Video Games — Lana Del Rey',
   videoUrl: null as string | null,
-  gift: {bank:'BCA',account:'0882485551',holder:'Hamzah Al Farisi'} as {bank:string;account:string;holder:string} | null,
+  gift: [
+    {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'},
+    {bank:'BCA',account:'0882485551',holder:'Hamzah Al Farisi'},
+  ] as {bank:string;account:string;holder:string}[],
 };

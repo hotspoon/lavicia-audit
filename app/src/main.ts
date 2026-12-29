@@ -187,27 +187,28 @@ document
 const toggle = el<HTMLButtonElement>("gift-toggle"),
   giftContent = el("gift-content");
 if (invitation.gift) {
-  const gift = invitation.gift;
   const bankContent = el("gift-bank");
-  const bank = document.createElement("p");
-  bank.textContent = `Bank ${gift.bank}`;
-  const account = document.createElement("p");
-  account.className = "gift-account";
-  account.textContent = gift.account;
-  const holder = document.createElement("p");
-  holder.textContent = `${gift.holder}`;
-  const copy = document.createElement("button");
-  copy.className = "text-link";
-  copy.textContent = "Copy account number";
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(gift.account);
-      copy.textContent = "Copied";
-    } catch {
-      copy.textContent = "Unable to copy";
-    }
+  invitation.gift.forEach((gift) => {
+    const bank = document.createElement("p");
+    bank.textContent = `Bank ${gift.bank}`;
+    const account = document.createElement("p");
+    account.className = "gift-account";
+    account.textContent = gift.account;
+    const holder = document.createElement("p");
+    holder.textContent = `${gift.holder}`;
+    const copy = document.createElement("button");
+    copy.className = "text-link";
+    copy.textContent = "Copy account number";
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(gift.account);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Unable to copy";
+      }
+    });
+    bankContent.append(bank, account, holder, copy);
   });
-  bankContent.append(bank, account, holder, copy);
 }
 function setGift(state: boolean) {
   giftContent.hidden = !state;
