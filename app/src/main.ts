@@ -209,17 +209,6 @@ if (invitation.gift) {
   });
   bankContent.append(bank, account, holder, copy);
 }
-el("copy-gift-address").addEventListener("click", async () => {
-  const button = el<HTMLButtonElement>("copy-gift-address");
-  try {
-    await navigator.clipboard.writeText(
-      invitation.giftAddress.name + ", " + invitation.giftAddress.address,
-    );
-    button.textContent = "Copied";
-  } catch {
-    button.textContent = "Unable to copy";
-  }
-});
 function setGift(state: boolean) {
   giftContent.hidden = !state;
   toggle.setAttribute("aria-expanded", String(state));

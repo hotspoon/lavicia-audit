@@ -130,11 +130,10 @@ export function sections(): TemplateResult {
     </section>
 
     <section class="section gift" id="gift">
-      ${heading('Wedding Gift')}<p>Your presence and blessings are the greatest gifts to us. Should you wish to send a wedding gift, our bank details and delivery address are available below.</p>
+      ${heading('Wedding Gift')}<p>Your presence and blessings are the greatest gifts to us. Should you wish to send a wedding gift, our bank details are available below.</p>
       <button class="gift-envelope" id="gift-toggle" aria-expanded="false" aria-controls="gift-content"><span class="gift-lines"></span>${monogram()}<span class="gift-caption">Tap the seal</span></button>
       <div id="gift-content" hidden>
         <div id="gift-bank"></div>
-        <div class="gift-delivery"><h3>Gift Delivery</h3><p class="gift-location">${data.giftAddress.name}</p><address>${data.giftAddress.address}</address><a class="text-link" href=${data.giftAddress.mapUrl} target="_blank" rel="noopener noreferrer">View on Google Maps</a><button type="button" class="text-link" id="copy-gift-address">Copy address</button></div>
         <button type="button" class="text-link" id="gift-close">Close</button>
       </div>
     </section>

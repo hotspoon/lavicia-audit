@@ -46,12 +46,6 @@
 .closing-frame p, .wedding-hashtag { font-size: var(--type-small); }
 .music-control { width: 44px; height: 44px; font-size: 23px; bottom: 16px; }
 
-/* Gift details */
-.gift-delivery { margin-top: 32px; padding-top: 26px; border-top: 1px solid #b5a68d66; }
-.gift-delivery h3 { font-size: clamp(20px, 6cqw, 25px); font-weight: 400; margin-bottom: 15px; }
-.gift-delivery .gift-location { font-weight: 500; }
-.gift-delivery address { font-style: normal; font-size: var(--type-body); line-height: 1.5; overflow-wrap: anywhere; }
-.gift-delivery .text-link { display: inline-block; margin-top: 15px; }
 .gift #gift-content #gift-close { display: block; margin: 25px auto 0; }
 
 /* Guestbook: a quiet stationery-style form, with accessible labels

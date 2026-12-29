@@ -22,6 +22,5 @@ export const invitation = {
   audioUrl: import.meta.env?.VITE_WEDDING_AUDIO_URL || '/assets/audio/video-games.mp3',
   audioTitle: 'Video Games — Lana Del Rey',
   videoUrl: null as string | null,
-  giftAddress: { name: 'Arista Kost', address: 'Jl. H. Ahyar No.1, RT.6/RW.5, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440', mapUrl: 'https://maps.app.goo.gl/N47VCkQniG1YvL6ZA' },
-  gift: {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'} as {bank:string;account:string;holder:string} | null,
+  gift: {bank:'BCA',account:'0882485551',holder:'Hamzah Al Farisi'} as {bank:string;account:string;holder:string} | null,
 };
