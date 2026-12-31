@@ -34,6 +34,8 @@ const translations: Record<Locale, TranslationMap> = {
     'Next slide': 'Slide berikutnya',
     'Bride & Groom': 'Mempelai',
     'By the grace of Allah and the blessings of our families, together with our parents we request the honour of your presence and your blessings on our wedding.': 'Dengan rahmat Allah dan restu keluarga, bersama orang tua kami memohon kehadiran dan doa restu Anda di pernikahan kami.',
+    'Mr. Adi Pramono and Mrs. Darminah': 'Bpk. Adi Pramono dan Ibu Darminah',
+    'Mr. Nurcholiq and Mrs. Muyaik Ayati': 'Bpk. Nurcholiq dan Ibu Muyaik Ayati',
     'Daughter of': 'Putri dari',
     'Son of': 'Putra dari',
     'First of two children': 'Anak pertama dari dua bersaudara',
