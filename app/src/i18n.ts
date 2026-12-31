@@ -36,7 +36,6 @@ const translations: Record<Locale, TranslationMap> = {
     'By the grace of Allah and the blessings of our families, together with our parents we request the honour of your presence and your blessings on our wedding.': 'Dengan rahmat Allah dan restu keluarga, bersama orang tua kami memohon kehadiran dan doa restu Anda di pernikahan kami.',
     'Daughter of': 'Putri dari',
     'Son of': 'Putra dari',
-    'of': 'dari',
     'First of two children': 'Anak pertama dari dua bersaudara',
     'Second of three children': 'Anak kedua dari tiga bersaudara',
     'The': 'Rangkaian',
