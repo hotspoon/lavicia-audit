@@ -41,6 +41,8 @@ export function shell(content: TemplateResult) {
       </div>
     </div>
 
+    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Bahasa Indonesia" title="Switch to Bahasa Indonesia">ID</button>
+
     <div class="invitation-shell">
       <aside
         class="portrait"

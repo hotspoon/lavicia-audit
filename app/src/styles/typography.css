@@ -35,7 +35,6 @@
 .cover-guest { font-size: 15px; line-height: 1.55; letter-spacing: .025em; overflow-wrap: anywhere; }
 .cover-guest [data-guest], .guest-greeting [data-guest] {
   display: inline-block;
-  font-size: 1.2em;
   line-height: 1.4;
   letter-spacing: .015em;
 }

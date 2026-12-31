@@ -2,6 +2,7 @@ import { html, type TemplateResult } from 'lit';
 import { invitation as data } from '../data/invitation';
 import { imageSizes, optimizedImage } from '../utils/images';
 import { monogram } from './shell';
+import { t } from '../i18n';
 
 const img = (name: string, alt = '', className = '') => {
   const image = optimizedImage(name, {
@@ -38,7 +39,7 @@ const mapUrl =
 const event = (title: string, time: string) => html`
   <article class="event">
     <h3 class="script">${title}</h3>
-    <p>${data.eventDateLabel}<br />${time} AM</p>
+    <p>${data.eventDateLabel}<br />${time} ${t("AM")}</p>
     <p class="venue">${data.venue}</p>
     <p class="address">${data.address}</p>
     <a class="text-link" href=${mapUrl} target="_blank" rel="noopener noreferrer">View Location</a>
@@ -134,6 +135,7 @@ export function sections(): TemplateResult {
       <button class="gift-envelope" id="gift-toggle" aria-expanded="false" aria-controls="gift-content"><span class="gift-lines"></span>${monogram()}<span class="gift-caption">Tap the seal</span></button>
       <div id="gift-content" hidden>
         <div id="gift-bank"></div>
+
         <button type="button" class="text-link" id="gift-close">Close</button>
       </div>
     </section>

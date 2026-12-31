@@ -1122,3 +1122,24 @@ footer img {
     filter: blur(0);
     transform: scale(1);
 }
+
+.language-toggle {
+  position: fixed;
+  z-index: 30;
+  top: 1rem;
+  right: 1rem;
+  min-width: 2.9rem;
+  height: 2.25rem;
+  padding: 0 .65rem;
+  border: 1px solid rgba(74, 54, 42, .35);
+  border-radius: 999px;
+  background: rgba(255, 250, 242, .88);
+  color: #4a362a;
+  font: 600 .72rem/1 inherit;
+  letter-spacing: .08em;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(54, 36, 24, .12);
+  backdrop-filter: blur(8px);
+}
+.language-toggle:hover,
+.language-toggle:focus-visible { background: #fffaf2; }

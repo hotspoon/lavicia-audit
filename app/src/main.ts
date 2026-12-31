@@ -19,6 +19,7 @@ import {
   loadDeferredBackgrounds,
 } from "./utils/images";
 import { supabase, RsvpError } from "./utils/supabase";
+import { applyLanguage, getLocale, setLocale, t, type Locale } from "./i18n";
 
 const root = document.querySelector<HTMLDivElement>("#app")!;
 render(shell(sections()), root);
@@ -28,9 +29,16 @@ document
 loadDeferredBackgrounds();
 const el = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
+applyLanguage(root);
+const languageToggle = el<HTMLButtonElement>("language-toggle");
+languageToggle.addEventListener("click", () => {
+  const next: Locale = getLocale() === "en" ? "id" : "en";
+  setLocale(next);
+  location.reload();
+});
 const params = new URLSearchParams(location.search);
-const guest =
-  (params.get("to") || "Our Guest").trim().slice(0, 100) || "Our Guest";
+const guestParam = params.get("to")?.trim().slice(0, 100);
+const guest = guestParam || t("Our Guest");
 document.querySelectorAll<HTMLElement>("[data-guest]").forEach((node) => {
   node.textContent = guest;
 });
@@ -80,8 +88,8 @@ function setChapter(index: number) {
       imageSizes.story,
       true,
     );
-  el("story-title").textContent = item.title;
-  el("story-copy").textContent = item.text;
+  el("story-title").textContent = t(item.title);
+  el("story-copy").textContent = t(item.text);
   document
     .querySelectorAll<HTMLButtonElement>("[data-chapter]")
     .forEach((button, i) => {
@@ -188,9 +196,9 @@ const toggle = el<HTMLButtonElement>("gift-toggle"),
   giftContent = el("gift-content");
 if (invitation.gift) {
   const bankContent = el("gift-bank");
-  invitation.gift.forEach((gift) => {
+  for (const gift of invitation.gift) {
     const bank = document.createElement("p");
-    bank.textContent = `Bank ${gift.bank}`;
+    bank.textContent = `${t("Bank ")}${gift.bank}`;
     const account = document.createElement("p");
     account.className = "gift-account";
     account.textContent = gift.account;
@@ -198,17 +206,17 @@ if (invitation.gift) {
     holder.textContent = `${gift.holder}`;
     const copy = document.createElement("button");
     copy.className = "text-link";
-    copy.textContent = "Copy account number";
+    copy.textContent = t("Copy account number");
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(gift.account);
-        copy.textContent = "Copied";
+        copy.textContent = t("Copied");
       } catch {
-        copy.textContent = "Unable to copy";
+        copy.textContent = t("Unable to copy");
       }
     });
     bankContent.append(bank, account, holder, copy);
-  });
+  }
 }
 function setGift(state: boolean) {
   giftContent.hidden = !state;
@@ -283,25 +291,21 @@ el<HTMLFormElement>("rsvp-form").addEventListener("submit", async (event) => {
     (attendance !== "attending" && attendance !== "not-attending") ||
     guestCount === null
   ) {
-    status.textContent = "Please enter your name, attendance and number of guests.";
+    status.textContent = t("Please enter your name, attendance and number of guests.");
     return;
   }
   if (website) {
     status.textContent =
-      "We could not confirm your submission. Please try again.";
-    return;
-  }
-  if (website) {
-    status.textContent = 'We could not confirm your submission. Please try again.';
+      t("We could not confirm your submission. Please try again.");
     return;
   }
   if (!supabase) {
     status.textContent =
-      "RSVP is currently unavailable. Please try again later.";
+      t("RSVP is currently unavailable. Please try again later.");
     return;
   }
   if (submit) submit.disabled = true;
-  status.textContent = "Sending confirmation…";
+  status.textContent = t("Sending confirmation…");
   try {
     await supabase.submit(
       {
@@ -313,18 +317,18 @@ el<HTMLFormElement>("rsvp-form").addEventListener("submit", async (event) => {
       },
       website,
     );
-    status.textContent = "Thank you! Your confirmation has been received.";
+    status.textContent = t("Thank you! Your confirmation has been received.");
     form.reset();
     if (publishWish) void loadWishes(true);
   } catch (error) {
     if (error instanceof RsvpError && error.status === 409)
-      status.textContent = "This confirmation has already been received.";
+      status.textContent = t("This confirmation has already been received.");
     else if (error instanceof RsvpError && error.status === 429)
       status.textContent =
-        "Please wait a few minutes before sending another confirmation.";
+        t("Please wait a few minutes before sending another confirmation.");
     else
       status.textContent =
-        "We could not confirm your submission. Please try again later.";
+        t("We could not confirm your submission. Please try again later.");
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -344,7 +348,7 @@ async function loadWishes(reset = false) {
     return;
   }
   if (!supabase) {
-    wishStatus.textContent = "Wedding wishes are currently unavailable.";
+    wishStatus.textContent = t("Wedding wishes are currently unavailable.");
     return;
   }
   wishLoading = true;
@@ -367,15 +371,15 @@ async function loadWishes(reset = false) {
       attendance.className = "wish-attendance";
       attendance.textContent =
         item.attendance === "attending"
-          ? `Attending · ${item.guest_count === 2 ? "2 guests" : "1 guest"}`
-          : "Unable to attend";
+          ? `${t("Attending · ")}${item.guest_count === 2 ? t("2 guests") : t("1 guest")}`
+          : t("Unable to attend");
       meta.append(name, attendance);
       const time = document.createElement("time");
       time.dateTime = item.created_at;
       const date = new Date(item.created_at);
       time.textContent = Number.isNaN(date.getTime())
         ? ""
-        : new Intl.DateTimeFormat("en-GB", {
+        : new Intl.DateTimeFormat(getLocale() === "id" ? "id-ID" : "en-GB", {
             dateStyle: "medium",
             timeStyle: "short",
             timeZone: "Asia/Jakarta",
@@ -389,9 +393,9 @@ async function loadWishes(reset = false) {
     wishMore.hidden = items.length <= wishPageSize;
     wishStatus.textContent = wishOffset
       ? ""
-      : "Be the first to leave a wedding wish.";
+      : t("Be the first to leave a wedding wish.");
   } catch {
-    wishStatus.textContent = "Wedding wishes are currently unavailable.";
+    wishStatus.textContent = t("Wedding wishes are currently unavailable.");
     wishMore.hidden = true;
   } finally {
     wishLoading = false;

@@ -19,12 +19,12 @@ export const invitation = {
     {title:'The Next Chapter',image:'jpg/AZLI3691.JPG',text:'Over years of sharing our lives, we decided to take the next step and begin a new chapter together as husband and wife.'}
   ],
   photos:['jpg-v2/AZLI3607.JPG','jpg-v2/azli3673.jpg','jpg-v2/AZLI3614.JPG','jpg-v2/AZLI3625.JPG','jpg-v2/AZLI3633.JPG','jpg-v2/AZLI3635.JPG','jpg-v2/AZLI3644.JPG','jpg-v2/AZLI3656.JPG','jpg-v2/AZLI3659.JPG','jpg-v2/AZLI3664.JPG','jpg-v2/AZLI3683.JPG','jpg-v2/AZLI3690.JPG','jpg-v2/AZLI3695.JPG','jpg-v2/AZLI3696.JPG','jpg-v2/AZLI3700.JPG','jpg-v2/AZLI3706.JPG','jpg-v2/AZLI3716.JPG','jpg-v2/AZLI3717.JPG'],
-  schedule:[['07.00','Opening Ceremony'],['08.00','The Akad'],['11.00','Reception'],['14.00','Closing']],
+  schedule:[['06.30','Guest Arrival'],['07.00','Opening Ceremony'],['08.00','The Akad'],['09.00','Javanese Traditional Ceremony'],['11.00','Reception'],['14.00','Event Ends']],
   audioUrl: import.meta.env?.VITE_WEDDING_AUDIO_URL || '/assets/audio/video-games.mp3',
   audioTitle: 'Video Games — Lana Del Rey',
   videoUrl: null as string | null,
   gift: [
     {bank:'BCA',account:'7425416910',holder:'Azlia Saraswati Pramono'},
     {bank:'BCA',account:'0882485551',holder:'Hamzah Al Farisi'},
-  ] as {bank:string;account:string;holder:string}[],
+  ] as {bank:string;account:string;holder:string}[] | null,
 };
