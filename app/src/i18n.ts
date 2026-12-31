@@ -142,6 +142,23 @@ export const setLocale = (next: Locale) => {
   localStorage.setItem('lavicia-locale', next);
 };
 
+export type LocalizedChapter = {
+  title: string;
+  titleId?: string;
+  text: string;
+  textId?: string;
+};
+
+export function localizedChapter(chapter: LocalizedChapter) {
+  if (locale === 'id') {
+    return {
+      title: chapter.titleId ?? t(chapter.title),
+      text: chapter.textId ?? t(chapter.text),
+    };
+  }
+  return { title: chapter.title, text: chapter.text };
+}
+
 function translateValue(value: string) {
   const direct = translations[locale][value];
   if (direct !== undefined) return direct;

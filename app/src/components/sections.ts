@@ -2,7 +2,7 @@ import { html, type TemplateResult } from 'lit';
 import { invitation as data } from '../data/invitation';
 import { imageSizes, optimizedImage } from '../utils/images';
 import { monogram } from './shell';
-import { t } from '../i18n';
+import { localizedChapter, t } from '../i18n';
 
 const img = (name: string, alt = '', className = '') => {
   const image = optimizedImage(name, {
@@ -67,6 +67,7 @@ const image = (name: string, options: Parameters<typeof optimizedImage>[1] = {})
 };
 
 export function sections(): TemplateResult {
+  const firstChapter = localizedChapter(data.chapters[0]);
   return html`
     <section class="section couple" id="couple">
       <p class="guest-greeting">Dear <span data-guest>Our Guest</span></p>
@@ -116,7 +117,7 @@ export function sections(): TemplateResult {
         ${image(data.chapters[0].image, { id: 'story-image', alt: 'Our love story', sizes: imageSizes.story, placeholder: true })}
         ${img('BulatFrame.png', '', 'story-frame')}
       </div>
-      <h3 id="story-title">${data.chapters[0].title}</h3><p id="story-copy">${data.chapters[0].text}</p>
+      <h3 id="story-title">${firstChapter.title}</h3><p id="story-copy">${firstChapter.text}</p>
       <nav class="story-nav" aria-label="Love story navigation">
         <button id="story-prev" aria-label="Previous chapter">←</button>
         <div class="chapter-tabs" role="tablist" aria-label="Chapter">${data.chapters.map((_, i) => html`<button role="tab" aria-selected=${i === 0} data-chapter=${i} aria-label="Chapter ${i + 1}">0${i + 1}</button>`)}</div>

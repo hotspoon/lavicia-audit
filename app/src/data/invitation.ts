@@ -14,9 +14,34 @@ export const invitation = {
   address: 'Sirnabaya, Telukjambe Timur, Karawang, West Java 41361',
   media: { desktop: 'jpg/AZLI3685.JPG', cover: 'jpg-v2/AZLI3631.JPG', portrait: 'jpg-v2/AZLI3635.JPG', bride: 'jpg-v2/AZLI3672-profile.JPG', groom: 'jpg-v2/AZLI3678-profile.JPG', filmStill: 'jpg/AZLI3712.JPG', closing: 'jpg-v2/AZLI3635.JPG' },
   chapters: [
-    {title:'Where It All Began',image:'jpg/AZLI3687.JPG',text:'We first met at work as colleagues. Over time, our friendship grew as we got to know each other, and we decided to build a deeper connection.'},
-    {title:'Growing Together',image:'jpg/AZLI3689.JPG',text:'From simple dates to everyday adventures, we made memories together and supported each other through every season of life.'},
-    {title:'The Next Chapter',image:'jpg/AZLI3691.JPG',text:'Over years of sharing our lives, we decided to take the next step and begin a new chapter together as husband and wife.'}
+    {
+      title: "Wait, We Actually Worked at the Same Office!",
+      titleId: "Tunggu, Ternyata Satu Kantor!",
+      image: 'jpg/AZLI3687.JPG',
+      text: "We came from different cities and had lives of our own. Then we were brought together in the same office. At first, it was nothing special, just coworkers meeting because of work. There was no sign of anything more, let alone any thought that one day we would reach this point.",
+      textId: "Berawal dari dua orang yang berasal dari kota berbeda, dengan kehidupan masing-masing. Sampai akhirnya, kami dipertemukan di satu kantor yang sama. Awalnya ya biasa saja, sebatas rekan kerja yang bertemu karena urusan pekerjaan. Tidak ada firasat apa-apa, apalagi kepikiran kalau suatu hari nanti justru akan sampai di tahap ini.",
+    },
+    {
+      title: "Why Did We Start Talking So Often?",
+      titleId: "Kok Jadi Sering Ngobrol?",
+      image: 'jpg/AZLI3689.JPG',
+      text: "At first, we only talked about work, but over time our topics began to go everywhere. There was always something to talk about, always something to discuss. Little by little, we got to know each other and exchanged stories, until each other's presence felt different from that of ordinary office friends.",
+      textId: "Dari yang awalnya cuma ngobrol soal pekerjaan, lama-lama topiknya mulai ke mana-mana. Ada saja bahan obrolan, ada saja hal yang bisa dibahas. Pelan-pelan mulai saling mengenal, bertukar cerita, sampai akhirnya kehadiran satu sama lain terasa berbeda dari sekadar teman kantor biasa.",
+    },
+    {
+      title: "A Ride Home After a Concert",
+      titleId: "Jemputan Sepulang Konser",
+      image: 'jpg/AZLI3691.JPG',
+      text: "One unforgettable moment was when Al Farisi came to pick Azlia up after a Korean concert. While Azlia was busy enjoying the world of K-pop, someone was willing to make time to bring her home.",
+      textId: "Salah satu momen yang nggak terlupakan adalah ketika Al Farisi datang menjemput Azlia sepulang konser Korea. Di saat Azlia sibuk menikmati dunia per-K-pop-an, ternyata ada seseorang yang rela meluangkan waktu untuk menjemputnya pulang.",
+    },
+    {
+      title: "From the Office to the Aisle",
+      titleId: "Dari Kantor ke Pelaminan",
+      image: 'jpg-v2/AZLI3700.JPG',
+      text: "Before we knew it, a journey that began in one office led us to a much bigger decision. After sharing many stories, getting to know each other, and learning to understand one another, we finally agreed to take the next step toward marriage.\n\nNow, we are ready to begin a new life together. We once met through work, and now it is time to work together to build a household. Hopefully, this time there will be no such thing as overtime, unless it is truly necessary.\n\nAnd this is just the beginning of our forever. From coworkers to forever partners 💕\n\nAzlia & Al Farisi",
+      textId: "Tidak terasa, perjalanan yang awalnya dimulai dari satu kantor kini membawa kami ke keputusan yang jauh lebih besar. Setelah melewati banyak cerita, saling mengenal, dan belajar memahami satu sama lain, akhirnya kami sepakat untuk melangkah ke jenjang pernikahan.\n\nKini, kami siap memulai kehidupan baru. Kalau dulu bertemu karena urusan pekerjaan, sekarang waktunya bekerja sama membangun rumah tangga. Semoga kali ini tidak ada istilah lembur, kecuali memang diperlukan.\n\nDan ini baru awal dari selamanya. Dari rekan kerja menjadi pasangan seumur hidup 💕\n\nAzlia & Al Farisi",
+    },
   ],
   photos:['jpg-v2/AZLI3607.JPG','jpg-v2/azli3673.jpg','jpg-v2/AZLI3614.JPG','jpg-v2/AZLI3625.JPG','jpg-v2/AZLI3633.JPG','jpg-v2/AZLI3635.JPG','jpg-v2/AZLI3644.JPG','jpg-v2/AZLI3656.JPG','jpg-v2/AZLI3659.JPG','jpg-v2/AZLI3664.JPG','jpg-v2/AZLI3683.JPG','jpg-v2/AZLI3690.JPG','jpg-v2/AZLI3695.JPG','jpg-v2/AZLI3696.JPG','jpg-v2/AZLI3700.JPG','jpg-v2/AZLI3706.JPG','jpg-v2/AZLI3716.JPG','jpg-v2/AZLI3717.JPG'],
   schedule:[['06.30','Guest Arrival'],['07.00','Opening Ceremony'],['08.00','The Akad'],['09.00','Javanese Traditional Ceremony'],['11.00','Reception'],['14.00','Event Ends']],

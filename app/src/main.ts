@@ -19,7 +19,7 @@ import {
   loadDeferredBackgrounds,
 } from "./utils/images";
 import { supabase, RsvpError } from "./utils/supabase";
-import { applyLanguage, getLocale, setLocale, t, type Locale } from "./i18n";
+import { applyLanguage, getLocale, localizedChapter, setLocale, t, type Locale } from "./i18n";
 
 const root = document.querySelector<HTMLDivElement>("#app")!;
 render(shell(sections()), root);
@@ -81,6 +81,7 @@ function setChapter(index: number) {
   const previousChapter = chapter;
   chapter = Math.max(0, Math.min(invitation.chapters.length - 1, index));
   const item = invitation.chapters[chapter];
+  const localized = localizedChapter(item);
   if (chapter !== previousChapter)
     updateImage(
       el<HTMLImageElement>("story-image"),
@@ -88,8 +89,8 @@ function setChapter(index: number) {
       imageSizes.story,
       true,
     );
-  el("story-title").textContent = t(item.title);
-  el("story-copy").textContent = t(item.text);
+  el("story-title").textContent = localized.title;
+  el("story-copy").textContent = localized.text;
   document
     .querySelectorAll<HTMLButtonElement>("[data-chapter]")
     .forEach((button, i) => {

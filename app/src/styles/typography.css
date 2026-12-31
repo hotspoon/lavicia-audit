@@ -89,7 +89,7 @@
 }
 
 .story h3 { color: var(--type-heading); font-size: 21px; font-weight: 400; letter-spacing: .015em; line-height: 1.35; text-wrap: balance; }
-.story #story-copy { font-size: var(--type-body); line-height: 1.65; max-width: 34ch; }
+.story #story-copy { font-size: var(--type-body); line-height: 1.65; max-width: 34ch; white-space: pre-line; }
 .chapter-tabs button { font-size: 13px; line-height: 1.5; letter-spacing: .1em; }
 .gallery > p, .gift p, .wishes > p { font-size: var(--type-body); line-height: 1.6; }
 .gift { color: #f0e8dc; }
