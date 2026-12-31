@@ -123,6 +123,11 @@ const originalText = new WeakMap<Text, string>();
 const originalAttributes = new WeakMap<HTMLElement, Map<string, string>>();
 
 let locale: Locale = (() => {
+  const requested = new URLSearchParams(location.search).get('lang')
+    ?? new URLSearchParams(location.search).get('locale');
+  const normalized = requested?.toLowerCase();
+  if (normalized?.startsWith('id')) return 'id';
+  if (normalized?.startsWith('en')) return 'en';
   const saved = localStorage.getItem('lavicia-locale');
   if (saved === 'en' || saved === 'id') return saved;
   return navigator.language.toLowerCase().startsWith('id') ? 'id' : 'en';

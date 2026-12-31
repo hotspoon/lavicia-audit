@@ -33,6 +33,12 @@ applyLanguage(root);
 const languageToggle = el<HTMLButtonElement>("language-toggle");
 languageToggle.addEventListener("click", () => {
   const next: Locale = getLocale() === "en" ? "id" : "en";
+  const url = new URL(location.href);
+  if (url.searchParams.has("lang") || url.searchParams.has("locale")) {
+    url.searchParams.set("lang", next);
+    url.searchParams.delete("locale");
+    history.replaceState(null, "", url);
+  }
   setLocale(next);
   location.reload();
 });
